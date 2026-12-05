@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 07:52",
+ "version": "2026-12-05 08:19",
  "auction": "Sterling, Saturday December 5, 2026",
  "settings": {
   "profit_pct": 15,
@@ -1092,6 +1092,110 @@
     "Not in the bid: Utilities, lawn care and loan interest while you hold it",
     "Not in the bid: Your closing costs. Enter them as a percent of the price",
     "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
+   "id": "2221-n-42nd-st-fort-pierce-fl-34946",
+   "address": "2221 N 42nd St, Fort Pierce, FL 34946",
+   "source": "full",
+   "facts": {
+    "gla": 840,
+    "beds": 3,
+    "baths": 1,
+    "units": 1,
+    "year_built": 1956,
+    "roof_year": 1993,
+    "kind": "single_family",
+    "parcel": "1431-801-0042-000-2",
+    "jurisdiction": "st-lucie-unincorporated"
+   },
+   "facts_source": "Bedrooms and baths from Sterling's listing",
+   "value": {
+    "value": 213000,
+    "low": 172000,
+    "high": 250000,
+    "basis": "Where renovated homes sell here: the upper quarter of 20 sales of a similar size within 0.75 mile, moved to today and to its size. The middle of those sales is $172,000, and the top tenth starts at $250,000. Confirm it with homes fixed up to the same standard"
+   },
+   "plain": 128000,
+   "monthly": 656.06,
+   "monthly_words": "property tax $186 and insurance $470",
+   "marks": {
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair"
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "paint": {
+     "state": "replace",
+     "amount": 5.0
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": "replace",
+     "why": "the roof is from 1993, past the 15 years one usually lasts in Florida"
+    },
+    "ac": {
+     "level": "convert",
+     "why": "built in 1956 with no A/C permit found since 1990, so it may still have window units. Going to central air usually takes a permit"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1956, no water heater permit found, but the permit search only goes back to 1990. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1956, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": {
+    "bids": [
+     69000,
+     84000,
+     105000
+    ],
+    "count": 16,
+    "since": "2024",
+    "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($128,000), over 16 auctions since 2024"
+   },
+   "liens": 5663.56,
+   "liens_basis": "Unpaid property taxes: 2025 bill $3,010.00 (delinquent; tax certificate #534 sold June 1, 2026) and 2026 bill $2,653.56. Counted unless Sterling confirms in writing that closing pays them (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
+   "research": [
+    "AUCTION: Sterling, Saturday December 12, 2026 at 10am. Suggested opening bid $29,000. Same seller as 702 N 15th St, 2105 Avenue Q and 1305 Avenue L",
+    "FORECLOSURE: in the same case as 2105 Avenue Q, 2026CA002457 (1st Financial Group of Broward; lis pendens October 23, 2026, OR 5548/2512). Its $415,000 mortgage (November 5, 2024, OR 5229/2456) covers this lot, Avenue Q and two others. COURT (checked December 5, 2026): open, expedited track, no answer, hearing, judgment or sale date yet. Bid only if Sterling confirms in writing that closing pays the lender and this lot is released. The bid does not count the mortgage (St. Lucie Clerk official records)",
+    "OWED (the lender's claim, October 2026): $425,565.34 for all four lots together, being $408,259.66 principal and $17,305.68 interest. The release price for this lot alone is not public",
+    "LISTING TERMS (homes.com listing by Sterling, listed December 2, checked December 5, 2026): \"Seller guarantees free and clear title\", 10% due at the sale, 30 days to close, $5,000 cashier's check and a blank personal check to bid. Neither the listing nor Sterling's site says the deposit comes back if the lender refuses or the title cannot be insured. Get that in the contract before bidding",
+    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
+    "TAXES: $5,663.56 unpaid. 2025 bill $3,010.00 is delinquent and tax certificate #534 was sold on it June 1, 2026; 2026 bill $2,653.56 unpaid. Counted in the bid as back taxes (St. Lucie Tax Collector, checked December 5, 2026)",
+    "UNINCORPORATED COUNTY, on a private well and septic. Neither is priced in the work: ask about them and look at both. The county's online permit search covers 1990 on (roof 1993, electrical 1994) and shows no code cases, so order a county code lien search",
+    "WORK ASSUMED until you see it: your usual flip list (kitchen and bath repair, floors, paint, outside paint, clean-out), with roof, A/C (window units to central), water heater, electrical panels and a repipe guessed from age",
+    "County and city: St. Lucie County, outside city limits (U.S. Census)",
+    "Subdivision: Harmony Heights No 4 (Florida tax roll 2026)",
+    "Construction: Masonry (Florida tax roll 2026)",
+    "Water: private well (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1970 (Florida tax roll 2026)",
+    "County tax value: $116,600 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Permit 9404268: Electrical Residential - New Construction, completed/finaled, finished 1994-08-12",
+    "Permit 9306001: Roof Residential - Shingle, completed/finaled, finished 1993-11-08",
+    "Covers permits issued since October 1990. The county's public search does not show code cases, so order its code lien search.",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
     "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
    ]
   }

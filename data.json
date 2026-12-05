@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 11:17",
+ "version": "2026-12-05 11:25",
  "auction": "Sterling auctions, in order",
  "settings": {
   "profit_pct": 15,
@@ -1437,6 +1437,129 @@
     "Not in the bid: Utilities, lawn care and loan interest while you hold it",
     "Not in the bid: Your closing costs. Enter them as a percent of the price",
     "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
+   "id": "322-n-12th-st-fort-pierce-fl-34950",
+   "address": "322 N 12th St, Fort Pierce, FL 34950",
+   "source": "full",
+   "when": "Not an auction: city surplus sale, offer",
+   "copy": "322 N 12th St, Fort Pierce, FL 34950",
+   "house": "City of Fort Pierce",
+   "premium_pct": 0,
+   "facts": {
+    "gla": 1132,
+    "beds": 2,
+    "baths": 1,
+    "units": 1,
+    "year_built": 1920,
+    "roof_year": null,
+    "kind": "single_family",
+    "parcel": "2409-516-0042-000-1",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Bedrooms and baths from public-record data on homes.com, not a listing. Not confirmed",
+   "value": {
+    "value": 183000,
+    "low": 132000,
+    "high": 219000,
+    "basis": "Where renovated homes sell here: the upper quarter of 27 sales of a similar size within 0.5 mile, moved to today and to its size. The middle of those sales is $132,000, and the top tenth starts at $219,000. Confirm it with homes fixed up to the same standard"
+   },
+   "plain": 122000,
+   "monthly": 741.43,
+   "monthly_words": "property tax $271 and insurance $470",
+   "marks": {
+    "roof": {
+     "state": "replace"
+    },
+    "structure": {
+     "state": "repair"
+    },
+    "kitchen": {
+     "state": "replace"
+    },
+    "bathrooms": {
+     "state": "replace",
+     "amount": 1.0
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "walls": {
+     "state": "replace",
+     "amount": 1132.0
+    },
+    "paint": {
+     "state": "replace",
+     "amount": 5.0
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "windows": {
+     "state": "replace"
+    },
+    "cleanout": {
+     "state": "replace"
+    },
+    "pests": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": "replace",
+     "why": "built in 1920, no roof permit found, but the permit search only goes back to 2024"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1920, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1920, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1920, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": null,
+   "liens": 0,
+   "liens_basis": "",
+   "research": [
+    "SELLER: the City of Fort Pierce. It foreclosed its own code lien (case BVLP-2025-00001) and took title September 25, 2026 ($11,100 on the county roll). Not listed for sale anywhere found on December 5, 2026",
+    "HOW THE CITY SELLS: surplus property goes to the public through an Invitation for Bids after the City Commission declares it surplus. Bids are scored, not just priced: up to 20 points for living in it, 15 for fixing it to resell, 10 for a neighbor, 5 for renting, and up to 15 for the written plan. Sold as-is by quitclaim deed; past sale agreements set rebuild deadlines and let the city take it back if they are missed. Ask Miriam Garcia, Redevelopment Specialist (mgarcia@cityoffortpierce.com), whether it is surplus and when it will be offered",
+    "THE OLD LIEN: case 22-1828, $100 a day from December 27, 2022 with no end date, recorded February 7, 2023 (OR 4947/1903), about $144,000 by now. The city's foreclosure should end it once the city sells, but get that in writing and have a title company confirm",
+    "TITLE: a $48,800 mortgage from June 2005 shows in public records. A code lien foreclosure does not wipe out an older mortgage unless the lender was in the case. Have a title company check it was paid off. A quitclaim deed comes with no promises, so get title insurance",
+    "CONDITION from city inspections: in 2024 boards were off the south side and the back door was open; in January 2025 the front door looked kicked in and the house had to be secured; trash under the house and overgrown yard. A building inspection on November 16, 2026 still says In Violation. 1920 wood frame on a raised floor, 1,132 sq ft",
+    "WORK ASSUMED, a near-gut until you see it: roof, structure repair, new kitchen and bath, floors, walls, paint, outside repair and paint, windows (no count yet, so no price), clean-out, termites, plus electrical, plumbing, A/C and water heater guessed from age. Ask the city for its building violation list: it is the city's punch list for this house",
+    "TAXES: paid in full through 2026 (St. Lucie Tax Collector, checked December 5, 2026). A city-owned house pays no tax going forward, so expect the bill to start again after you buy",
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: M E Goldsmith`S (Florida tax roll 2026)",
+    "Construction: Wood frame (Florida tax roll 2026)",
+    "Water: public (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1977 (Florida tax roll 2026)",
+    "County tax value: $134,400 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Code case BNAVI-2025-00001: active lien, opened 2025-03-18. Ask Sterling if clear title covers it",
+    "Code case BVLP-2025-00001: foreclosure, opened 2025-03-18. Ask Sterling if clear title covers it",
+    "Code case NUIS-2025-00001: fines pending, opened 2025-01-30. Ask Sterling if clear title covers it",
+    "Code case LTCL-2024-00010: fines pending, opened 2024-12-30. Ask Sterling if clear title covers it",
+    "Code case BNAVI-2025-00000: void, opened 2025-03-18. Ask Sterling if clear title covers it",
+    "Code case USB-2025-00002: void, opened 2025-01-29. Ask Sterling if clear title covers it",
+    "Code case LTCL-2024-00000: closed - miscellaneous (see notes), opened 2024-11-20. Ask Sterling if clear title covers it",
+    "Code case USB-2024-00000: closed - miscellaneous (see notes), opened 2024-11-20. Ask Sterling if clear title covers it",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $2,830), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Work with no cost yet. Windows and doors: enter the number of windows and doors, or your cost",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price"
    ]
   }
  ]

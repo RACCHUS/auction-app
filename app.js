@@ -318,7 +318,7 @@
     html += `<div class="card"><table><tr><th>Plan</th><th class="n">Highest bid</th><th class="n">Costs run high</th>${g.low ? `<th class="n">Worth ${money(g.low)}</th>` : ""}</tr>
       ${rows.map(([t, pr, keep]) => `<tr><td>${t}</td><td class="n"><b>${money(g.at(pr, g.work.typical, g.w, keep))}</b></td><td class="n">${money(g.at(pr, g.work.high, g.w, keep))}</td>
       ${g.low ? `<td class="n">${money(g.at(pr, g.work.typical, g.low, keep))}</td>` : ""}</tr>`).join("")}</table>
-      <p class="muted">Bids are before ${esc(p.house || "Sterling")}'s ${st.premium_pct}% premium, which is counted. Repairs include ${st.contingency_pct}% for surprises. Selling ${st.selling_pct}%, ${st.holding_months} months at ${money(g.m)} a month.</p></div>`;
+      <p class="muted">${st.premium_pct ? `Bids are before ${esc(p.house || "Sterling")}'s ${st.premium_pct}% premium, which is counted.` : "No buyer's premium."} Repairs include ${st.contingency_pct}% for surprises. Selling ${st.selling_pct}%, ${st.holding_months} months at ${money(g.m)} a month.</p></div>`;
     if (p.past_winners) html += `<div class="card"><b>Past Sterling winners</b> would have bid ${money(p.past_winners.bids[0])} to ${money(p.past_winners.bids[2])}, middle ${money(p.past_winners.bids[1])}.<div class="muted">${esc(p.past_winners.basis)}</div></div>`;
     html += `<div class="card"><b>The house</b><div class="three">${[["gla", "Sq ft"], ["beds", "Bedrooms"], ["baths", "Baths"], ["units", "Units"], ["year_built", "Year built"], ["roof_year", "Roof year"]].map(([k, t]) =>
       `<div><label class="f">${t}</label><input inputmode="decimal" type="number" data-fact="${k}" value="${g.f[k] ?? ""}"></div>`).join("")}</div>

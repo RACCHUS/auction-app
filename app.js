@@ -221,47 +221,64 @@
     return r && r.typical !== null ? money(r.typical) : r ? "needs a number" : "your cost";
   }
 
+  // Who usually does this job: ours when it is your usual work and you do your usual work, else hired.
+  function usualLabor(g, key, level) { return Calc.usual(data, key, level === "convert" ? "replace" : level) && g.st.labor === "ours" ? "ours" : "paid"; }
+  function hasMaterials(key, level) {
+    if (level === "convert") level = "replace";
+    const lv = (data.items[key].levels || {})[level];
+    return !!(lv && lv.materials) && level !== "rewire";
+  }
+
   function itemBody(p, g, key, it) {
     const m = marks(p)[key] || {}, gs = guesses(p)[key], line = g.work.lines.find(l => l.key === key);
+    const tiered = key === "electrical" || key === "plumbing";
     const btn = (val, text, cls, on, sub) => `<button class="${cls} ${on ? "on" : ""}" data-act="mark" data-key="${key}" data-val="${val}">${text}${sub ? `<small>${sub}</small>` : ""}</button>`;
     let html = `<div class="muted" style="margin-bottom:8px">${esc(it.hint)}</div>`;
-    if (key === "electrical" || key === "plumbing") {
+    let chosen = null;  // the job you picked, which opens its block
+    if (tiered) {
       const level = m.level || (m.state === "fine" ? "none" : "");
+      chosen = level && level !== "none" ? level : null;
       html += `<div class="choices">${btn("", "Not checked", gs && gs.level ? "guess" : "unset", !level, gs && gs.level ? "guess: " + levelName(key, gs.level) : "")}${btn("none", "Fine", "fine", level === "none")}` +
         Object.keys(it.levels).map(l => btn(l, levelName(key, l), level === l ? status(p, g, key).tone : "repair", level === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
-      if (key === "electrical") html += `<label class="f">Extra new circuits</label><input inputmode="numeric" type="number" min="0" data-mark="circuits" data-key="${key}" value="${esc(m.circuits || "")}">`;
-      if (key === "plumbing") html += `<label class="f">Also needs</label><div class="choices">` + Object.keys(it.addons).map(a =>
-        `<button class="replace ${(m.addons || []).includes(a) ? "on" : ""}" data-act="addon" data-key="${key}" data-val="${a}">${esc(it.addon_names[a].split(",")[0])}<small>${priceOf(p, g, key, null, { addons: [a] })}</small></button>`).join("") + `</div>`;
-      html += `<label class="f">How many homes it covers (blank: all ${g.f.units || 1})</label><input inputmode="numeric" type="number" min="1" data-mark="homes" data-key="${key}" value="${esc(m.homes || "")}">`;
     } else {
       const state = m.state || "";
+      chosen = state === "repair" || state === "replace" ? (line && line.level === "convert" ? "convert" : state) : null;
+      if (key === "ac") html += `<label class="f">Cooling</label><div class="seg" style="margin-bottom:10px">${["central", "window"].map(c =>
+        `<button class="${m.cooling === c ? "on" : ""}" data-act="cooling" data-key="ac" data-val="${c}">${c === "central" ? "Central air" : "Window units"}</button>`).join("")}</div>`;
       html += `<div class="choices">${btn("", "Not checked", gs && gs.level ? "guess" : "unset", !state, gs && gs.level ? "guess: " + levelName(key, gs.level) : "")}${btn("fine", "Fine", "fine", state === "fine")}` +
         ["repair", "replace"].filter(l => it.levels[l]).map(l => btn(l, l === "repair" ? "Repair" : "Replace", state === l ? status(p, g, key).tone : "repair", state === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
-      if (key === "ac") html += `<label class="f">Cooling</label><div class="seg">${["central", "window"].map(c =>
-        `<button class="${m.cooling === c ? "on" : ""}" data-act="cooling" data-key="ac" data-val="${c}">${c === "central" ? "Central air" : "Window units"}</button>`).join("")}</div>`;
-      if (key === "roof") { const rt = calcSettings(p).roof_type; html += `<label class="f">New roof priced as</label><div class="seg">${["shingle", "metal"].map(c =>
-        `<button class="${rt === c ? "on" : ""}" data-act="roof" data-val="${c}">${c === "shingle" ? "Shingles" : "Metal"}</button>`).join("")}</div>`; }
-      const lv = it.levels[state] || it.levels.replace || it.levels.repair;
-      const per = lv && ((lv.materials && lv.materials.per) || lv.per);
-      if (per && per !== "job") html += `<label class="f">How many ${esc(data.per_names[per])} (blank: ${Calc.count(g.f, per) || "unknown"})</label>
-        <input inputmode="decimal" type="number" min="0" data-mark="amount" data-key="${key}" value="${esc(m.amount || "")}">`;
     }
     if (gs && gs.why && line && line.guess) html += `<div class="why">Guess: ${esc(gs.why)}</div>`;
-    const usual = Calc.usual(data, key, (line && (line.level || line.state)) || m.state || "replace") && g.st.labor === "ours";
-    html += `<label class="f">Who does it</label><div class="seg">${[["", `Usual (${usual ? "ours" : "hired"})`], ["ours", "Ours: materials"], ["paid", "Hired"]].map(([v, t]) =>
-      `<button class="${(m.labor || "") === v ? "on" : ""}" data-act="labor" data-key="${key}" data-val="${v}">${t}</button>`).join("")}</div>`;
-    const at = line ? (line.level || line.state) : (key === "electrical" || key === "plumbing") ? (m.level && m.level !== "none" ? m.level : null) : (m.state && m.state !== "fine" ? m.state : null);
-    if (at && !(m.cost >= 0 && typeof m.cost === "number")) {
-      const mine = (m.prices || {})[at], est = Calc.lines(data, g.st, g.f, Object.assign({}, marks(p), { [key]: Object.assign({}, m, { prices: {} }) }), guesses(p)).lines.find(l => l.key === key);
-      html += `<label class="f">Price for ${esc(levelName(key, at))}: type your exact figure, or leave it on the estimate</label>
-        <div class="two"><input inputmode="decimal" type="number" min="0" data-price="${esc(at)}" data-key="${key}" value="${mine ?? ""}" placeholder="${est ? est.typical : ""}">
-        ${typeof mine === "number" ? `<button class="btn light" data-act="useestimate" data-key="${key}" data-val="${esc(at)}">Use estimate${est ? " " + money(est.typical) : ""}</button>`
-          : `<div class="muted" style="padding:4px 0">Estimate ${est ? `${money(est.typical)} (${money(est.low)} to ${money(est.high)})` : "-"}</div>`}</div>`;
+
+    if (chosen && !(typeof m.cost === "number")) {
+      // One block for the job you picked: who does it and its price, together.
+      const usual = usualLabor(g, key, chosen), labor = m.labor || usual, both = hasMaterials(key, chosen);
+      const est = Calc.lines(data, g.st, g.f, Object.assign({}, marks(p), { [key]: Object.assign({}, m, { prices: {} }) }), guesses(p), []).lines.find(l => l.key === key);
+      const mine = (m.prices || {})[chosen], typed = typeof mine === "number";
+      html += `<div class="job t-${status(p, g, key).tone}"><div class="job-title">${esc(levelName(key, chosen === "convert" ? "convert" : chosen))}</div>`;
+      html += both ? `<div class="seg">${[["ours", "Ours"], ["paid", "Hired"]].map(([v, t]) =>
+          `<button class="${labor === v ? "on" : ""}" data-act="labor" data-key="${key}" data-val="${v}">${t}${v === usual ? " · usual" : ""}</button>`).join("")}</div>`
+        : `<div class="muted">Hired: there is no materials-only price for this job</div>`;
+      html += `<label class="f">Price</label><input class="price" inputmode="decimal" type="number" min="0" data-price="${esc(chosen)}" data-key="${key}" value="${typed ? mine : est ? est.typical : ""}">`;
+      html += `<div class="muted" style="margin-top:4px">${typed ? `Your price. <a href="#" data-act="useestimate" data-key="${key}" data-val="${esc(chosen)}">Back to the estimate${est ? " " + money(est.typical) : ""}</a>`
+        : est ? `Estimate, ${est.materials ? "materials only" : "hired"}: ${money(est.low)} to ${money(est.high)}. Type over it if you know the price.` : "Type your price."}</div>`;
+      if (key === "roof" && chosen === "replace") { const rt = calcSettings(p).roof_type; html += `<label class="f">New roof</label><div class="seg">${["shingle", "metal"].map(c =>
+        `<button class="${rt === c ? "on" : ""}" data-act="roof" data-val="${c}">${c === "shingle" ? "Shingles" : "Metal"}</button>`).join("")}</div>`; }
+      if (!tiered) {
+        const lv = it.levels[chosen === "convert" ? "replace" : chosen], per = lv && (labor === "ours" && lv.materials ? lv.materials.per : lv.per);
+        if (per && per !== "job") html += `<label class="f">How many ${esc(data.per_names[per])} (blank: ${Calc.count(g.f, per) || "unknown"})</label>
+          <input inputmode="decimal" type="number" min="0" data-mark="amount" data-key="${key}" value="${esc(m.amount || "")}">`;
+      }
+      if (key === "electrical") html += `<div class="two"><div><label class="f">Extra new circuits</label><input inputmode="numeric" type="number" min="0" data-mark="circuits" data-key="${key}" value="${esc(m.circuits || "")}"></div>
+        <div><label class="f">Homes it covers (blank: ${g.f.units || 1})</label><input inputmode="numeric" type="number" min="1" data-mark="homes" data-key="${key}" value="${esc(m.homes || "")}"></div></div>`;
+      if (key === "plumbing" && chosen === "repipe") html += `<label class="f">Homes it covers (blank: ${g.f.units || 1})</label><input inputmode="numeric" type="number" min="1" data-mark="homes" data-key="${key}" value="${esc(m.homes || "")}">`;
+      html += `</div>`;
     } else if (typeof m.cost === "number" || key === "other") {
       html += `<label class="f">Your cost for the whole item</label><div class="two"><input inputmode="decimal" type="number" min="0" data-mark="cost" data-key="${key}" value="${m.cost ?? ""}">
         <button class="btn light" data-act="usecost" data-key="${key}">Use estimate</button></div>`;
-    } else html += `<div class="muted" style="margin-top:8px">Pick an option above to price it, or type your own figure once it is picked.</div>`;
-    if (line && !line.yours) html += `<div class="muted">${line.materials ? "Materials only, your labor" : "Hired price"}</div>`;
+    }
+    if (key === "plumbing") html += `<label class="f">Also needs</label><div class="choices">` + Object.keys(it.addons).map(a =>
+      `<button class="replace ${(m.addons || []).includes(a) ? "on" : ""}" data-act="addon" data-key="${key}" data-val="${a}">${esc(it.addon_names[a].split(",")[0])}<small>${priceOf(p, g, key, null, { addons: [a] })}</small></button>`).join("") + `</div>`;
     html += `<label class="f">Notes</label><textarea data-note="${key}">${esc(m.note || "")}</textarea>`;
     html += photoStrip(p, key);
     return html;
@@ -405,7 +422,10 @@
     else if (act === "dropextra") { ps(p.id).extras.splice(Number(t.dataset.i), 1); save(); }
     else if (act === "useestimate") { const m = marks(p)[key] || {}, pr = Object.assign({}, m.prices); delete pr[t.dataset.val]; setMark(p, key, { prices: pr }); }
     else if (act === "usecost") setMark(p, key, { cost: undefined });
-    else if (act === "labor") setMark(p, key, { labor: t.dataset.val || undefined });
+    else if (act === "labor") {
+      const m = marks(p)[key] || {}, g = figures(p), chosen = m.level || (m.cooling === "window" && m.state === "replace" ? "convert" : m.state);
+      setMark(p, key, { labor: t.dataset.val === usualLabor(g, key, chosen) ? undefined : t.dataset.val });
+    }
     else if (act === "roof") { ps(p.id).roof_type = t.dataset.val; save(); }
     else if (act === "resetvalue") { ps(p.id).value = null; save(); }
     else if (act === "rescale") { const f = facts(p); ps(p.id).value = Math.round(p.value.value / p.facts.gla * f.gla / 1000) * 1000; save(); }
@@ -435,7 +455,8 @@
     }
     if (t.dataset.price) {
       const key = t.dataset.key, at = t.dataset.price, v = num(t.value), m = marks(p)[key] || {}, pr = Object.assign({}, m.prices);
-      if (v === undefined) delete pr[at]; else pr[at] = v;
+      const est = Calc.lines(data, calcSettings(p), facts(p), Object.assign({}, marks(p), { [key]: Object.assign({}, m, { prices: {} }) }), guesses(p), []).lines.find(l => l.key === key);
+      if (v === undefined || (est && v === est.typical)) delete pr[at]; else pr[at] = v;
       const pick = key === "electrical" || key === "plumbing" ? { level: at === "addons" ? m.level : at }
         : at === "convert" ? { state: "replace", cooling: "window" } : { state: at };  // your price means you have checked it
       setMark(p, key, Object.assign({ prices: pr }, v === undefined ? {} : pick)); return render();

@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 09:28",
+ "version": "2026-12-05 11:07",
  "auction": "Sterling auctions, in order",
  "settings": {
   "profit_pct": 15,
@@ -796,6 +796,7 @@
    "source": "full",
    "when": "Today, Sat Dec 5, 10am",
    "copy": "702 N 15th St, Fort Pierce, FL 34950",
+   "house": "Sterling",
    "facts": {
     "gla": 3049,
     "beds": 4,
@@ -894,6 +895,7 @@
    "source": "full",
    "when": "Today, Sat Dec 5, 11am",
    "copy": "2105 Avenue Q, Fort Pierce, FL 34950",
+   "house": "Sterling",
    "facts": {
     "gla": 1321,
     "beds": 3,
@@ -916,25 +918,24 @@
    "monthly": 720.02,
    "monthly_words": "property tax $250 and insurance $470",
    "marks": {
-    "kitchen": {
-     "state": "repair"
-    },
-    "bathrooms": {
-     "state": "repair",
-     "amount": 1.0
-    },
-    "floors": {
+    "roof": {
      "state": "replace"
     },
-    "paint": {
+    "electrical": {
+     "state": "fine",
+     "level": "none"
+    },
+    "plumbing": {
+     "state": "fine",
+     "level": "none"
+    },
+    "ac": {
      "state": "replace",
-     "amount": 5.0
+     "cost": 0.0
     },
-    "exterior": {
-     "state": "repair"
-    },
-    "cleanout": {
-     "state": "replace"
+    "water_heater": {
+     "state": "replace",
+     "cost": 0.0
     }
    },
    "guesses": {
@@ -986,7 +987,7 @@
     "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
     "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
     "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
-    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $3,302), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not counted: inside the Fort Pierce Redevelopment Agency district, so an exterior paint grant can pay back outside painting ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $3,302). Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
     "Not in the bid: Utilities, lawn care and loan interest while you hold it",
     "Not in the bid: Your closing costs. Enter them as a percent of the price",
     "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
@@ -998,6 +999,7 @@
    "source": "full",
    "when": "Today, Sat Dec 5, noon",
    "copy": "1305 Avenue L, Fort Pierce, FL 34950",
+   "house": "Sterling",
    "facts": {
     "gla": 960,
     "beds": 3,
@@ -1102,11 +1104,135 @@
    ]
   },
   {
+   "id": "314-s-17th-st-fort-pierce-fl-34950",
+   "address": "314 S 17th St, Fort Pierce, FL 34950",
+   "source": "full",
+   "when": "Hubzu online, ends Mon Dec 7, about 1pm",
+   "copy": "314 S 17th St, Fort Pierce, FL 34950",
+   "house": "Hubzu",
+   "premium_pct": 5,
+   "facts": {
+    "gla": 738,
+    "beds": 2,
+    "baths": 1,
+    "units": 1,
+    "year_built": 1950,
+    "roof_year": null,
+    "kind": "single_family",
+    "parcel": "2409-814-0030-000-9",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Bedrooms and baths from the Hubzu and MLS listing (A12038260)",
+   "value": {
+    "value": 176000,
+    "low": 124000,
+    "high": 186000,
+    "basis": "Where renovated homes sell here: the upper quarter of 14 sales of a similar size within 0.5 mile, moved to today and to its size. The middle of those sales is $124,000, and the top tenth starts at $186,000. Confirm it with homes fixed up to the same standard"
+   },
+   "plain": 121000,
+   "monthly": 702.45,
+   "monthly_words": "property tax $232 and insurance $470",
+   "marks": {
+    "roof": {
+     "state": "replace"
+    },
+    "walls": {
+     "state": "replace",
+     "amount": 738.0
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair",
+     "amount": 1.0
+    },
+    "paint": {
+     "state": "replace",
+     "amount": 4.0
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    },
+    "ac": {
+     "cooling": "central"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": "replace",
+     "why": "built in 1950, no roof permit found, but the permit search only goes back to 2024"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1950, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1950, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1950, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": {
+    "bids": [
+     65000,
+     80000,
+     99000
+    ],
+    "count": 16,
+    "since": "2024",
+    "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($121,000), over 16 auctions since 2024"
+   },
+   "liens": 0,
+   "liens_basis": "",
+   "research": [
+    "AUCTION: Hubzu online auction (bank-owned), not Sterling. Starting bid $67,900. Read December 5, 2026 at about 11am with 2 days 1 hour 48 minutes left, so it ends Monday December 7 around 1pm; Hubzu's dynamic bidding can extend it. Bid at hubzu.com",
+    "TERMS (Hubzu listing, December 5, 2026): buyer's premium 5% of the bid or $1,000, whichever is more, paid at closing (counted in the bid). Deposit 3% of the bid or $3,000, whichever is more. Sold as-is, no inspection contingency, no seller disclosures. Financing considered but no financing contingency. Sold subject to the seller's approval, and the seller can bid against you up to its reserve. Vacant: request the lockbox code on Hubzu to see it",
+    "LISTING SAYS it needs a roof, ceilings, floors and cosmetic work. 2 bed, 1 bath plus a den, 738 sq ft, built 1950, wood frame with wood siding, central air (per the MLS). On the market about 172 days: $140,000 short sale earlier, then $119,600, $112,000, $103,000 and $97,000 before this auction",
+    "CODE CASE CE-2025-00515 (City of Fort Pierce), opened August 26, 2025, status Fines Pending: an accessory structure in violation (IPMC 302.7; the trash-can violation was resolved). Compliance was due September 20, 2025. No fees are posted yet, but fines can be set and recorded as a lien. Ask the city, or get a municipal lien search, before bidding. Fixing the structure is not priced: look at it",
+    "TAXES: current. 2025 paid; 2026 bill $2,749.72 not due until March 31, 2027 and normally split at closing. Not counted as back taxes (St. Lucie Tax Collector, checked December 5, 2026)",
+    "THE BANK took it in January 2026 ($70,100 transfer on the county roll). A bank sale usually comes with a special warranty deed; check the purchase agreement on Hubzu for title terms",
+    "WOOD FRAME from 1950: look for termite damage, and at the pipes, panel and A/C, which are guessed from age",
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: Revised Plat Of Cobb`S Park Bl (Florida tax roll 2026)",
+    "Construction: Wood frame (Florida tax roll 2026)",
+    "Water: public (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1950 (Florida tax roll 2026)",
+    "County tax value: $115,100 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Sold 2026-01: $70,100 (government transfer) (Florida tax roll 2026)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Code case CE-2025-00515: fines pending, opened 2025-08-26. Ask Sterling if clear title covers it",
+    "Code case CE-2026-00539: closed - complied, opened 2026-07-26. Ask Sterling if clear title covers it",
+    "Code case LTCL-2025-00272: closed - complied, opened 2025-08-26. Ask Sterling if clear title covers it",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $1,845), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
+    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
    "id": "2221-n-42nd-st-fort-pierce-fl-34946",
    "address": "2221 N 42nd St, Fort Pierce, FL 34946",
    "source": "full",
    "when": "Sat Dec 12, 10am",
    "copy": "2221 N 42nd St, Fort Pierce, FL 34946",
+   "house": "Sterling",
    "facts": {
     "gla": 840,
     "beds": 3,
@@ -1213,6 +1339,7 @@
    "source": "full",
    "when": "Sat Dec 12, 11am",
    "copy": "513 N 43rd St, Fort Pierce, FL 34947",
+   "house": "Sterling",
    "facts": {
     "gla": 1342,
     "beds": 3,

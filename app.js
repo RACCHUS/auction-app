@@ -87,7 +87,8 @@
   }
   function calcSettings(p) {
     const s = ps(p.id);
-    return Object.assign(settings(), { liens: s.liens !== null && s.liens !== undefined ? s.liens : (p.liens || 0) }, s.roof_type ? { roof_type: s.roof_type } : {});
+    return Object.assign(settings(), { liens: s.liens !== null && s.liens !== undefined ? s.liens : (p.liens || 0) }, s.roof_type ? { roof_type: s.roof_type } : {},
+      typeof p.premium_pct === "number" ? { premium_pct: p.premium_pct } : {});  // a house sold elsewhere (Hubzu) carries its own premium
   }
   const worth = p => { const s = ps(p.id); return s.value !== null && s.value !== undefined ? s.value : (p.value && p.value.value) || null; };
   const monthly = p => { const s = ps(p.id); return s.monthly !== null && s.monthly !== undefined ? s.monthly : (p.monthly || settings().insurance_monthly); };
@@ -317,7 +318,7 @@
     html += `<div class="card"><table><tr><th>Plan</th><th class="n">Highest bid</th><th class="n">Costs run high</th>${g.low ? `<th class="n">Worth ${money(g.low)}</th>` : ""}</tr>
       ${rows.map(([t, pr, keep]) => `<tr><td>${t}</td><td class="n"><b>${money(g.at(pr, g.work.typical, g.w, keep))}</b></td><td class="n">${money(g.at(pr, g.work.high, g.w, keep))}</td>
       ${g.low ? `<td class="n">${money(g.at(pr, g.work.typical, g.low, keep))}</td>` : ""}</tr>`).join("")}</table>
-      <p class="muted">Bids are before Sterling's ${st.premium_pct}% premium, which is counted. Repairs include ${st.contingency_pct}% for surprises. Selling ${st.selling_pct}%, ${st.holding_months} months at ${money(g.m)} a month.</p></div>`;
+      <p class="muted">Bids are before ${esc(p.house || "Sterling")}'s ${st.premium_pct}% premium, which is counted. Repairs include ${st.contingency_pct}% for surprises. Selling ${st.selling_pct}%, ${st.holding_months} months at ${money(g.m)} a month.</p></div>`;
     if (p.past_winners) html += `<div class="card"><b>Past Sterling winners</b> would have bid ${money(p.past_winners.bids[0])} to ${money(p.past_winners.bids[2])}, middle ${money(p.past_winners.bids[1])}.<div class="muted">${esc(p.past_winners.basis)}</div></div>`;
     html += `<div class="card"><b>The house</b><div class="three">${[["gla", "Sq ft"], ["beds", "Bedrooms"], ["baths", "Baths"], ["units", "Units"], ["year_built", "Year built"], ["roof_year", "Roof year"]].map(([k, t]) =>
       `<div><label class="f">${t}</label><input inputmode="decimal" type="number" data-fact="${k}" value="${g.f[k] ?? ""}"></div>`).join("")}</div>

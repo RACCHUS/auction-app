@@ -1,0 +1,1074 @@
+{
+ "version": "2026-12-05 06:07",
+ "auction": "Sterling, Saturday December 5, 2026",
+ "settings": {
+  "profit_pct": 15,
+  "premium_pct": 10,
+  "contingency_pct": 5,
+  "selling_pct": 7.9,
+  "holding_months": 5.5,
+  "insurance_monthly": 470,
+  "closing_pct": 0,
+  "liens": 0,
+  "labor": "ours",
+  "roof_type": "shingle",
+  "electrical_default": "panels",
+  "plumbing_default": "repairs",
+  "sources": {
+   "selling_pct": "5.57% average commission in Florida (Clever, February 2026) plus 2.3% other closing costs (Bankrate)",
+   "holding_months": "homes fixed up and resold took 165 days on average nationwide (ATTOM, first quarter of 2026)",
+   "insurance_monthly": "Florida's $3,736 average yearly premium, plus half because an empty home costs more to insure (the half is our assumption)",
+   "premium_pct": "read from past prices, not from Sterling's written terms. In 9 of the 12 auctions with both prices, the MLS price was about 10% above the deed price. The listings say only that 10% is due at the sale"
+  }
+ },
+ "items": {
+  "roof": {
+   "label": "Roof",
+   "group": "outside",
+   "hint": "Shingles curling, missing or patched; soft spots; stains on ceilings inside. Photo each side and any permit sticker.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 400,
+     "typical": 1150,
+     "high": 1900,
+     "source": "Fixr price guide, 2026",
+     "covers": "One repair, such as a leak.",
+     "materials": null
+    },
+    "replace": {
+     "per": "sqft",
+     "low": 8.640532816738771,
+     "typical": 11.059882005425628,
+     "high": 15.092130653237055,
+     "source": "your own 2 jobs, 2023 to 2026, metal counted as 1.24 times shingles from your 2026 quotes for 1005 N 14th St",
+     "materials": null
+    }
+   },
+   "metal": {
+    "low": 1.09,
+    "typical": 1.24,
+    "high": 1.52
+   }
+  },
+  "exterior": {
+   "label": "Outside walls and paint",
+   "group": "outside",
+   "hint": "Repair means outside paint. Replace means new siding or stucco. Note cracks and peeling.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "home",
+     "low": 1900,
+     "typical": 2600,
+     "high": 3400,
+     "source": "Angi, Tampa, 2026",
+     "covers": "Painting the outside. Stucco or siding repairs are extra.",
+     "materials": {
+      "per": "home",
+      "low": 600,
+      "typical": 950,
+      "high": 1300,
+      "source": "RemodelAI exterior paint guide, 2026",
+      "covers": "Paint, primer, caulk and supplies for the outside, done yourselves. A sprayer or lift rental is extra."
+     }
+    },
+    "replace": {
+     "per": "sqft",
+     "low": 4.25,
+     "typical": 7.25,
+     "high": 10,
+     "source": "Fixr price guide, 2026",
+     "covers": "New siding all around. Stucco is in the same range.",
+     "materials": null
+    }
+   }
+  },
+  "windows": {
+   "label": "Windows and doors",
+   "group": "outside",
+   "hint": "Count the windows and doors that need work, and type the number.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "opening",
+     "low": 150,
+     "typical": 400,
+     "high": 600,
+     "source": "Fixr price guide, 2026",
+     "materials": null
+    },
+    "replace": {
+     "per": "opening",
+     "low": 1225,
+     "typical": 1990,
+     "high": 2925,
+     "source": "60 permits in Fort Pierce and St. Lucie County, 2026",
+     "materials": null
+    }
+   }
+  },
+  "site": {
+   "label": "Yard, drainage and fences",
+   "group": "outside",
+   "hint": "Fences, drainage, trees over the roof, driveway.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "replace": {
+     "per": "job",
+     "low": 1850,
+     "typical": 3500,
+     "high": 7300,
+     "source": "60 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "A new fence. Enter your own cost for drainage, trees or a driveway.",
+     "materials": null
+    }
+   }
+  },
+  "structure": {
+   "label": "Structure and foundation",
+   "group": "outside",
+   "hint": "Cracks in the foundation or block, sagging floors or roof line, doors that stick.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 2200,
+     "typical": 5200,
+     "high": 8100,
+     "source": "Fixr price guide, 2026",
+     "covers": "A foundation repair. Get an engineer first: this one varies the most.",
+     "materials": null
+    }
+   }
+  },
+  "pests": {
+   "label": "Termites and pests",
+   "group": "outside",
+   "hint": "Termite tubes or wings, damaged wood, droppings.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 250,
+     "typical": 680,
+     "high": 1500,
+     "source": "Fixr termite treatment guide, updated January 2025",
+     "covers": "One treatment, such as a liquid barrier for subterranean termites or a spot treatment.",
+     "materials": null
+    },
+    "replace": {
+     "per": "sqft",
+     "low": 1,
+     "typical": 2.5,
+     "high": 4,
+     "source": "Fixr termite treatment guide, updated January 2025",
+     "covers": "Tenting the whole house, as for drywood termites. Repairing termite damage is extra.",
+     "materials": null
+    }
+   }
+  },
+  "kitchen": {
+   "label": "Kitchen",
+   "group": "inside",
+   "hint": "Repair: new counters, paint cabinets, fixtures. Replace: new cabinets and counters.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "home",
+     "low": 2250,
+     "typical": 5300,
+     "high": 8400,
+     "source": "Fixr and HomeGuide kitchen guides, 2026, priced by part",
+     "covers": "Painted cabinets, new laminate counters, and a new sink and faucet. Appliances are their own item.",
+     "materials": {
+      "per": "home",
+      "low": 650,
+      "typical": 1750,
+      "high": 2850,
+      "source": "HomeGuide DIY kitchen guide, 2026, priced by part",
+      "covers": "Paint, counters, sink and faucet. Not your labor."
+     }
+    },
+    "replace": {
+     "per": "home",
+     "low": 5550,
+     "typical": 12000,
+     "high": 18500,
+     "source": "Fixr and HomeGuide kitchen guides, 2026, priced by part",
+     "covers": "New stock cabinets, laminate counters, sink and faucet. Appliances are their own item.",
+     "materials": {
+      "per": "home",
+      "low": 3150,
+      "typical": 5400,
+      "high": 7650,
+      "source": "HomeGuide DIY kitchen guide, 2026, priced by part",
+      "covers": "Cabinets, counters, sink and faucet. Not your labor."
+     }
+    }
+   }
+  },
+  "appliances": {
+   "label": "Appliances",
+   "group": "inside",
+   "hint": "Which are there and working.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 100,
+     "typical": 250,
+     "high": 400,
+     "source": "HomeGuide appliance guide, 2026",
+     "covers": "Repairing one appliance.",
+     "materials": null
+    },
+    "replace": {
+     "per": "home",
+     "low": 1190,
+     "typical": 2100,
+     "high": 5400,
+     "source": "HomeGuide appliance guide, 2026",
+     "covers": "Refrigerator, range, dishwasher and microwave for each home. Installation can add $150 to $350 each.",
+     "materials": null
+    }
+   }
+  },
+  "bathrooms": {
+   "label": "Bathrooms",
+   "group": "inside",
+   "hint": "Repair: new vanity, toilet, fixtures. Replace: full gut. Check the count of bathrooms.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "bathroom",
+     "low": 2500,
+     "typical": 6250,
+     "high": 10000,
+     "source": "HomeGuide bathroom guide, 2026",
+     "covers": "A refresh that keeps the layout: vanity, toilet, faucets, paint and floor.",
+     "materials": {
+      "per": "bathroom",
+      "low": 1500,
+      "typical": 2250,
+      "high": 3000,
+      "source": "HomeGuide DIY bathroom guide, 2026",
+      "covers": "Materials for a refresh. Not your labor."
+     }
+    },
+    "replace": {
+     "per": "bathroom",
+     "low": 6000,
+     "typical": 10500,
+     "high": 15000,
+     "source": "HomeGuide bathroom guide, 2026",
+     "covers": "Redone to the studs, with a new tub or shower.",
+     "materials": {
+      "per": "bathroom",
+      "low": 3000,
+      "typical": 4000,
+      "high": 5000,
+      "source": "HomeGuide DIY bathroom guide, 2026",
+      "covers": "Materials to redo it. Not your labor."
+     }
+    }
+   }
+  },
+  "floors": {
+   "label": "Floors",
+   "group": "inside",
+   "hint": "Repair is patching. Replace means new floors through the living area.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 500,
+     "typical": 1100,
+     "high": 3000,
+     "source": "Angi, 2026",
+     "materials": null
+    },
+    "replace": {
+     "per": "sqft",
+     "low": 5,
+     "typical": 7.5,
+     "high": 12,
+     "source": "Fixr, HomeAdvisor and This Old House, 2026",
+     "covers": "Vinyl plank, with the old floor taken out.",
+     "materials": {
+      "per": "sqft",
+      "low": 1.5,
+      "typical": 3,
+      "high": 4,
+      "source": "Fixr vinyl plank guide, updated January 2025",
+      "covers": "Vinyl plank. Not your labor."
+     }
+    }
+   }
+  },
+  "walls": {
+   "label": "Inside walls and ceilings",
+   "group": "inside",
+   "hint": "Holes, water damage, mold. Replace needs the sq ft of wall or ceiling.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 300,
+     "typical": 600,
+     "high": 920,
+     "source": "HomeAdvisor, 2025",
+     "covers": "Patching drywall.",
+     "materials": null
+    },
+    "replace": {
+     "per": "surface",
+     "low": 2,
+     "typical": 3.5,
+     "high": 5.5,
+     "source": "HomeAdvisor and HomeGuide, 2025 and 2026",
+     "covers": "Taking out and replacing drywall.",
+     "materials": {
+      "per": "surface",
+      "low": 0.4,
+      "typical": 0.6,
+      "high": 0.8,
+      "source": "HomeGuide drywall prices, 2026",
+      "covers": "Drywall, mud and tape. Not your labor."
+     }
+    }
+   }
+  },
+  "paint": {
+   "label": "Inside paint",
+   "group": "inside",
+   "hint": "Inside paint, priced by the room for your own work.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "replace": {
+     "per": "sqft",
+     "low": 2,
+     "typical": 4.7,
+     "high": 6,
+     "source": "Angi and Housecall Pro, 2026",
+     "covers": "Walls, ceilings and trim.",
+     "materials": {
+      "per": "room",
+      "low": 100,
+      "typical": 200,
+      "high": 300,
+      "source": "HomeGuide DIY kitchen guide, 2026",
+      "covers": "Paint and supplies for each room. Bathrooms are in their own price."
+     }
+    }
+   }
+  },
+  "trim": {
+   "label": "Baseboards and trim",
+   "group": "inside",
+   "hint": "Baseboards and trim. Type the linear feet.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "replace": {
+     "per": "foot",
+     "low": 6,
+     "typical": 7.5,
+     "high": 9,
+     "source": "HomeGuide baseboard guide, 2026",
+     "covers": "New baseboards. Taking out the old ones, and painting unfinished trim ($1 to $4 a foot), are extra.",
+     "materials": {
+      "per": "foot",
+      "low": 1,
+      "typical": 2.25,
+      "high": 3.5,
+      "source": "HomeGuide baseboard guide, 2026",
+      "covers": "MDF baseboard. Not your labor."
+     }
+    }
+   }
+  },
+  "insulation": {
+   "label": "Attic insulation",
+   "group": "inside",
+   "hint": "Look in the attic.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "replace": {
+     "per": "sqft",
+     "low": 1.65,
+     "typical": 2.7,
+     "high": 3.8,
+     "source": "Fixr blown-in insulation guide, updated August 2025",
+     "covers": "Blown-in insulation on the attic floor, over the living area. Removing old insulation is extra.",
+     "materials": {
+      "per": "sqft",
+      "low": 0.5,
+      "typical": 0.8,
+      "high": 1.1,
+      "source": "Fixr blown-in insulation guide, updated August 2025",
+      "covers": "Blown fiberglass. Not your labor."
+     }
+    }
+   }
+  },
+  "cleanout": {
+   "label": "Clean-out and trash",
+   "group": "inside",
+   "hint": "Trash and belongings left behind.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "home",
+     "low": 1500,
+     "typical": 2250,
+     "high": 5500,
+     "source": "UseCalcPro, 2026",
+     "covers": "Emptying a whole house.",
+     "materials": null
+    },
+    "replace": {
+     "per": "home",
+     "low": 1500,
+     "typical": 2250,
+     "high": 5500,
+     "source": "UseCalcPro, 2026",
+     "covers": "Emptying a whole house.",
+     "materials": null
+    }
+   }
+  },
+  "dumpster": {
+   "label": "Dumpsters",
+   "group": "inside",
+   "hint": "How many dumpster loads.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "replace": {
+     "per": "load",
+     "low": 200,
+     "typical": 380,
+     "high": 550,
+     "source": "Fixr dumpster guide, updated January 2025",
+     "covers": "One roll-off dumpster for a week. Enter how many a job needs.",
+     "materials": null
+    }
+   }
+  },
+  "electrical": {
+   "label": "Electrical",
+   "group": "systems",
+   "hint": "Photo the panel label: brand and date. Federal Pacific, Zinsco, or fuses mean replace. Look outside at the meter and main.",
+   "names": {
+    "none": "Nothing",
+    "repairs": "Small repairs: outlets, switches, a breaker",
+    "circuit": "One new circuit, such as for the A/C",
+    "panel": "One panel, inside or outside",
+    "panels": "Both panels: the outside meter and main, and the inside panel",
+    "rewire": "Rewire the whole house, with both panels"
+   },
+   "levels": {
+    "repairs": {
+     "per": "job",
+     "low": 169,
+     "typical": 330,
+     "high": 491,
+     "source": "Thumbtack price guide, 2026",
+     "covers": "A visit to fix outlets, switches, a fixture or a breaker.",
+     "materials": null
+    },
+    "circuit": {
+     "per": "job",
+     "low": 1000,
+     "typical": 1250,
+     "high": 2000,
+     "source": "17 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "One new circuit with its wire and breaker.",
+     "materials": null
+    },
+    "panel": {
+     "per": "home",
+     "low": 1400,
+     "typical": 2100,
+     "high": 2500,
+     "source": "76 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "One panel, inside or outside, for each home on the property. A triplex counts three.",
+     "materials": null
+    },
+    "panels": {
+     "per": "home",
+     "low": 2550,
+     "typical": 4500,
+     "high": 6850,
+     "source": "23 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "The outside meter and main, and the inside panel, for each home on the property. A triplex counts three.",
+     "materials": null
+    },
+    "rewire": {
+     "per": "sqft",
+     "low": 5,
+     "typical": 8,
+     "high": 10,
+     "source": "Thumbtack, Angi and SoFi, 2026",
+     "covers": "New wiring through the whole house. Both panels are added on top, because the guides leave them out.",
+     "materials": null
+    }
+   }
+  },
+  "plumbing": {
+   "label": "Plumbing",
+   "group": "systems",
+   "hint": "Look under the sinks: galvanized (gray metal), polybutylene (gray plastic), copper, PEX or CPVC. Note leaks and water pressure.",
+   "names": {
+    "none": "Nothing",
+    "repairs": "Small repairs: a leak, a valve, a toilet or faucet",
+    "partial": "Part of the house: one line, or one bathroom or the kitchen",
+    "repipe": "Repipe the whole house's water lines"
+   },
+   "levels": {
+    "repairs": {
+     "per": "job",
+     "low": 125,
+     "typical": 280,
+     "high": 350,
+     "source": "HomeGuide price guide, 2026",
+     "covers": "A visit to fix a leak, a valve, a toilet or a faucet.",
+     "materials": {
+      "per": "job",
+      "low": 70,
+      "typical": 160,
+      "high": 250,
+      "source": "HomeGuide DIY bathroom guide, 2026",
+      "covers": "Parts for one small repair. Not your labor."
+     }
+    },
+    "partial": {
+     "per": "job",
+     "low": 2300,
+     "typical": 3600,
+     "high": 4700,
+     "source": "8 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "One water line rerouted, or the pipes to one bathroom or the kitchen.",
+     "materials": null
+    },
+    "repipe": {
+     "per": "home",
+     "low": 4800,
+     "typical": 6900,
+     "high": 11500,
+     "source": "43 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "New water lines through the whole house, for each home on the property. Drains are not included.",
+     "materials": null
+    }
+   },
+   "addons": {
+    "sewer": {
+     "per": "job",
+     "low": 1300,
+     "typical": 2600,
+     "high": 3100,
+     "source": "14 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "The sewer line from the house to the street, or from a septic tank to city sewer.",
+     "materials": null
+    },
+    "water_line": {
+     "per": "job",
+     "low": 750,
+     "typical": 1400,
+     "high": 3000,
+     "source": "36 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "The water line from the meter to the house.",
+     "materials": null
+    },
+    "septic": {
+     "per": "job",
+     "low": 5000,
+     "typical": 6000,
+     "high": 12000,
+     "source": "Angi price guide, 2026",
+     "covers": "A new septic tank and drain field.",
+     "materials": null
+    }
+   },
+   "addon_names": {
+    "sewer": "Sewer line to the street, or from a septic tank to city sewer",
+    "water_line": "Water line from the meter to the house",
+    "septic": "Septic tank and drain field"
+   }
+  },
+  "water_heater": {
+   "label": "Water heater",
+   "group": "systems",
+   "hint": "Photo the label sticker for the date. Gas or electric.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 150,
+     "typical": 450,
+     "high": 750,
+     "source": "This Old House, 2026",
+     "materials": null
+    },
+    "replace": {
+     "per": "home",
+     "low": 1470,
+     "typical": 1900,
+     "high": 2700,
+     "source": "78 permits in Fort Pierce and St. Lucie County, 2026",
+     "materials": {
+      "per": "home",
+      "low": 400,
+      "typical": 800,
+      "high": 1200,
+      "source": "Modernize tank water heater guide, updated August 2026",
+      "covers": "A tank water heater and its parts, installed yourselves. New wiring or gas venting is extra."
+     }
+    }
+   }
+  },
+  "ac": {
+   "label": "Air conditioning",
+   "group": "systems",
+   "hint": "Central air or window units? Photo the outside unit's data plate for the date.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {
+    "repair": {
+     "per": "job",
+     "low": 250,
+     "typical": 375,
+     "high": 700,
+     "source": "Fixr price guide, 2026",
+     "materials": null
+    },
+    "replace": {
+     "per": "home",
+     "low": 6500,
+     "typical": 8000,
+     "high": 11300,
+     "source": "112 permits in Fort Pierce and St. Lucie County, 2026",
+     "covers": "A full change-out.",
+     "materials": {
+      "per": "home",
+      "low": 3900,
+      "typical": 5400,
+      "high": 8500,
+      "source": "112 local permits less labor, which HomeGuide puts at 25% to 40% of the job",
+      "covers": "Equipment, line set, pad, supplies and the permit. Not your labor. Your own jobs marked labor=ours replace it."
+     }
+    }
+   },
+   "ducts": {
+    "per": "sqft",
+    "low": 1.8,
+    "typical": 3.28,
+    "high": 4.75
+   }
+  },
+  "other": {
+   "label": "Other work",
+   "group": "other",
+   "hint": "Anything else. Type your cost.",
+   "names": {
+    "repair": "Repair",
+    "replace": "Replace"
+   },
+   "levels": {}
+  }
+ },
+ "our_work": {
+  "ac": null,
+  "water_heater": null,
+  "exterior": [
+   "repair"
+  ],
+  "plumbing": [
+   "repairs",
+   "partial"
+  ],
+  "roof": [
+   "repair"
+  ],
+  "electrical": [
+   "repairs"
+  ],
+  "kitchen": null,
+  "bathrooms": null,
+  "floors": null,
+  "trim": null,
+  "walls": null,
+  "paint": null,
+  "insulation": null
+ },
+ "per_names": {
+  "sqft": "sq ft of living area",
+  "bathroom": "bathrooms",
+  "home": "homes",
+  "foot": "linear ft of trim",
+  "load": "dumpsters",
+  "room": "rooms",
+  "surface": "sq ft of wall or ceiling",
+  "opening": "windows and doors",
+  "job": "jobs"
+ },
+ "guess_rules": {
+  "roof": {
+   "life_years": 15,
+   "name": "roof"
+  },
+  "ac": {
+   "life_years": 12,
+   "name": "A/C"
+  },
+  "water_heater": {
+   "life_years": 12,
+   "name": "water heater"
+  },
+  "electrical": {
+   "panel_life_years": 30,
+   "knob_and_tube_before": 1950
+  },
+  "plumbing": {
+   "pipe_life_years": 40,
+   "galvanized_before": 1975,
+   "polybutylene_from": 1978,
+   "polybutylene_to": 1995
+  }
+ },
+ "properties": [
+  {
+   "id": "2105-avenue-q-fort-pierce-fl",
+   "address": "2105 Avenue Q, Fort Pierce, FL",
+   "source": "full",
+   "facts": {
+    "gla": 1321,
+    "beds": 3,
+    "baths": 1,
+    "units": 1,
+    "year_built": 1965,
+    "roof_year": null,
+    "kind": "single_family",
+    "parcel": "2404-609-0013-000-9",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Bedrooms and baths from Sterling's listing",
+   "value": {
+    "value": 200000,
+    "low": 136000,
+    "high": 250000,
+    "basis": "Where renovated homes sell here: the upper quarter of 14 sales of a similar size within 0.5 mile, moved to today and to its size. The middle of those sales is $136,000, and the top tenth starts at $250,000. Confirm it with homes fixed up to the same standard"
+   },
+   "plain": 128000,
+   "monthly": 720.02,
+   "monthly_words": "property tax $250 and insurance $470",
+   "marks": {
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair",
+     "amount": 1.0
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "paint": {
+     "state": "replace",
+     "amount": 5.0
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": "replace",
+     "why": "built in 1965, no roof permit found, but the permit search only goes back to 2024"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1965, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1965, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1965, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": {
+    "bids": [
+     69000,
+     84000,
+     105000
+    ],
+    "count": 16,
+    "since": "2024",
+    "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($128,000), over 16 auctions since 2024"
+   },
+   "research": [
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: Southern Pines (Florida tax roll 2026)",
+    "Construction: Masonry (Florida tax roll 2026)",
+    "Water: public (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1965 (Florida tax roll 2026)",
+    "County tax value: $123,800 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $3,302), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
+    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
+   "id": "1305-avenue-l-fort-pierce-fl",
+   "address": "1305 Avenue L, Fort Pierce, FL",
+   "source": "full",
+   "facts": {
+    "gla": 960,
+    "beds": 3,
+    "baths": 1,
+    "units": 1,
+    "year_built": 1983,
+    "roof_year": null,
+    "kind": "single_family",
+    "parcel": "2404-807-0026-000-1",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Bedrooms and baths from Sterling's listing",
+   "value": {
+    "value": 168000,
+    "low": 124000,
+    "high": 198000,
+    "basis": "Where renovated homes sell here: the upper quarter of 18 sales of a similar size within 0.5 mile, moved to today and to its size. The middle of those sales is $124,000, and the top tenth starts at $198,000. Confirm it with homes fixed up to the same standard"
+   },
+   "plain": 140000,
+   "monthly": 757.59,
+   "monthly_words": "property tax $288 and insurance $470",
+   "marks": {
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair",
+     "amount": 1.0
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "paint": {
+     "state": "replace",
+     "amount": 5.0
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": "replace",
+     "why": "built in 1983, no roof permit found, but the permit search only goes back to 2024"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1983, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1983, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1983, when polybutylene pipe was used; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": {
+    "bids": [
+     76000,
+     92000,
+     115000
+    ],
+    "count": 16,
+    "since": "2024",
+    "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($140,000), over 16 auctions since 2024"
+   },
+   "research": [
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: Mustaine`S (Florida tax roll 2026)",
+    "Construction: Masonry (Florida tax roll 2026)",
+    "Effective year, as judged by the county: 1983 (Florida tax roll 2026)",
+    "County tax value: $142,400 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Code case CE-2026-00368: in progress, opened 2026-05-28. Ask Sterling if clear title covers it",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $2,400), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
+    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
+   "id": "702-n-15th-st-fort-pierce-fl",
+   "address": "702 N 15th St, Fort Pierce, FL",
+   "source": "full",
+   "facts": {
+    "gla": 3049,
+    "beds": 4,
+    "baths": 2,
+    "units": 1,
+    "year_built": 1957,
+    "roof_year": 2025,
+    "kind": "2-4_unit",
+    "parcel": "2404-814-0015-000-3",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Treated as one 4 bed, 2 bath home, as you asked. Sterling advertises a quadplex; the county lists 2 units",
+   "value": {
+    "value": 330000,
+    "low": 300000,
+    "high": 355000,
+    "basis": "Worked out by hand on December 5 from nearby 4 bed, 2 bath sales, because too few similar multi-unit sales were found for the tool's renovated value. Change it if you see otherwise"
+   },
+   "plain": 468000,
+   "monthly": 873.31,
+   "monthly_words": "property tax $403 and insurance $470",
+   "marks": {
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair"
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "paint": {
+     "state": "replace"
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": null,
+     "why": "the roof is from 2025, within the 15 years one usually lasts in Florida"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1957, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1957, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1957, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": null,
+   "research": [
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: Lincoln Hts. (Florida tax roll 2026)",
+    "Construction: Masonry (Florida tax roll 2026)",
+    "Water: public (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1957 (Florida tax roll 2026)",
+    "County tax value: $199,700 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Sold 2025-11: $100 (quitclaim or minimum-tax deed) (Florida tax roll 2026)",
+    "Sold 2025-09: $230,000 (verified market sale) (Florida tax roll 2026)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Permit RBLDG-2025-00139: Reroof - Residential, complete, finished 2025-04-09",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
+    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  }
+ ]
+}

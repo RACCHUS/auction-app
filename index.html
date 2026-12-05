@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Auction">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Auction checklist</title>
+<style>
+  :root { --bg:#f4f2ed; --card:#fff; --ink:#1d2321; --soft:#5d6763; --line:#dcd8cf; --brand:#1f4e46; --brand2:#2f7466;
+          --fine:#2e7d4f; --repair:#b7791f; --replace:#b23b3b; --guess:#7a6aa8; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink);
+         padding-bottom:calc(40px + env(safe-area-inset-bottom)); }
+  header { position:sticky; top:0; z-index:5; background:var(--brand); color:#fff; padding:calc(8px + env(safe-area-inset-top)) 14px 10px; box-shadow:0 2px 6px #0003; }
+  header .row { display:flex; align-items:center; gap:10px; }
+  header h1 { font-size:17px; margin:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header button { background:#ffffff22; color:#fff; border:0; border-radius:8px; padding:8px 12px; font-size:15px; }
+  .bidbar { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px; margin-top:8px; }
+  .bidbar div { background:#ffffff18; border-radius:8px; padding:6px 8px; }
+  .bidbar small { display:block; font-size:11px; opacity:.8; }
+  .bidbar b { font-size:19px; }
+  .bidbar .big b { font-size:23px; }
+  main { padding:12px; max-width:720px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .muted { color:var(--soft); font-size:14px; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; margin:0 -12px 10px; padding:0 12px; }
+  .tabs button { flex:none; border:1px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font-size:15px; color:var(--ink); }
+  .tabs button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.05em; color:var(--soft); margin:16px 2px 8px; }
+  .item { padding:0; overflow:hidden; }
+  .item .top { display:flex; align-items:center; gap:10px; padding:12px; }
+  .item .top .name { flex:1; font-weight:600; }
+  .chip { font-size:13px; padding:4px 9px; border-radius:12px; background:#eee; color:var(--soft); white-space:nowrap; }
+  .chip.fine { background:#e3f3e9; color:var(--fine); } .chip.repair { background:#fbf0dc; color:var(--repair); }
+  .chip.replace { background:#f8e1e1; color:var(--replace); } .chip.guess { background:#ece8f6; color:var(--guess); }
+  .item .body { border-top:1px solid var(--line); padding:12px; }
+  .choices { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .choices button { flex:1 1 30%; min-height:52px; border:2px solid var(--line); background:#fff; border-radius:10px; font-size:15px; padding:6px; color:var(--ink); }
+  .choices button small { display:block; font-size:12px; color:var(--soft); }
+  .choices button.on.fine { border-color:var(--fine); background:#e3f3e9; } .choices button.on.repair { border-color:var(--repair); background:#fbf0dc; }
+  .choices button.on.replace { border-color:var(--replace); background:#f8e1e1; } .choices button.on.unset { border-color:var(--guess); background:#ece8f6; }
+  label.f { display:block; font-size:13px; color:var(--soft); margin:8px 0 3px; }
+  input, textarea, select { width:100%; font:inherit; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  textarea { min-height:70px; resize:vertical; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .btn { display:inline-block; border:0; border-radius:10px; padding:12px 16px; font-size:16px; background:var(--brand); color:#fff; text-align:center; }
+  .btn.light { background:#fff; color:var(--brand); border:1px solid var(--brand); }
+  .btn.wide { width:100%; margin-top:8px; }
+  .seg { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { flex:1; border:0; background:#fff; padding:9px 4px; font-size:14px; color:var(--ink); }
+  .seg button.on { background:var(--brand2); color:#fff; }
+  .photos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .photos img { width:76px; height:76px; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
+  .photo-add { position:relative; overflow:hidden; }
+  .photo-add input { position:absolute; inset:0; opacity:0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { padding:7px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  .why { font-size:13px; color:var(--guess); margin-top:4px; }
+  .list a { display:block; text-decoration:none; color:inherit; }
+  .notes li { margin-bottom:6px; font-size:14px; }
+  .warn { background:#fff7e6; border-color:#f0d9a8; }
+  .viewer { position:fixed; inset:0; background:#000e; z-index:20; display:flex; flex-direction:column; }
+  .viewer img { flex:1; object-fit:contain; width:100%; min-height:0; }
+  .viewer .bar { display:flex; gap:8px; padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); }
+  .viewer select { flex:1; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -119,11 +119,16 @@
   const FINE = "fine";
 
   /* The work lines for a property: what you marked, and the guesses for systems not yet checked.
-     marks[key] = {state: "fine"|"repair"|"replace", amount, cost, labor, level (electrical, plumbing), circuits, homes, addons, cooling} */
+     marks[key] = {state: "fine"|"repair"|"replace", amount, cost, prices: {level: your price}, labor, level (electrical, plumbing), circuits, homes, addons, cooling} */
   function lines(data, settings, facts, marks, guess) {
     const out = [], missing = [];
     const label = key => data.items[key].label;
-    const push = (key, how, priced, extra) => {
+    const push = (key, how, priced, extra, level) => {
+      const mine = ((marks[key] || {}).prices || {})[level];
+      if (typeof mine === "number" && mine >= 0) {  // your exact price for this job replaces the estimate
+        out.push(Object.assign({ key, label: label(key), how: "your price", low: mine, typical: mine, high: mine, yours: true }, extra || {}));
+        return;
+      }
       if (!priced) { missing.push(`${label(key)}: enter your cost`); return; }
       if (priced.typical === null) { missing.push(`${label(key)}: enter the number of ${priced.needs}, or your cost`); return; }
       out.push(Object.assign({ key, label: label(key), how, low: priced.low, typical: priced.typical, high: priced.high, materials: !!priced.materials }, extra || {}));
@@ -139,7 +144,7 @@
         if (m.state === FINE || level === "none") return;
         if (!level) { level = guess.electrical.level; isGuess = true; }
         if (!level || level === "none") return;
-        push(key, level, electrical(data, settings, facts, level, m.circuits || 0, m.homes || null, m.labor), { level, guess: isGuess, why: isGuess ? guess.electrical.why : "" });
+        push(key, level, electrical(data, settings, facts, level, m.circuits || 0, m.homes || null, m.labor), { level, guess: isGuess, why: isGuess ? guess.electrical.why : "" }, level);
         return;
       }
       if (key === "plumbing") {
@@ -148,7 +153,7 @@
         if (m.state === FINE || level === "none") level = null;
         else if (!level) { level = guess.plumbing.level; isGuess = true; }
         if (!level && !addons.length) return;
-        push(key, [level, ...addons].filter(Boolean).join(", "), plumbing(data, settings, facts, level, addons, m.homes || null, m.labor), { level, guess: isGuess, why: isGuess ? guess.plumbing.why : "" });
+        push(key, [level, ...addons].filter(Boolean).join(", "), plumbing(data, settings, facts, level, addons, m.homes || null, m.labor), { level, guess: isGuess, why: isGuess ? guess.plumbing.why : "" }, level || "addons");
         return;
       }
       if (GUESSED.indexOf(key) >= 0) {
@@ -163,14 +168,14 @@
         if (level === "convert") {
           const unit = estimate(data, settings, facts, "ac", "replace", m.amount, m.labor), duct = ducts(data, facts);
           push(key, "window units to central air", unit && unit.typical !== null && duct ? Object.assign({}, unit, sum([unit, duct])) : null,
-            { state: "replace", level: "convert", guess: isGuess, why: isGuess ? guess[key].why : "" });
+            { state: "replace", level: "convert", guess: isGuess, why: isGuess ? guess[key].why : "" }, "convert");
           return;
         }
-        push(key, level, estimate(data, settings, facts, key, level, m.amount, m.labor), { state: level, guess: isGuess, why: isGuess ? guess[key].why : "" });
+        push(key, level, estimate(data, settings, facts, key, level, m.amount, m.labor), { state: level, guess: isGuess, why: isGuess ? guess[key].why : "" }, level);
         return;
       }
       if (m.state !== "repair" && m.state !== "replace") return;
-      push(key, m.state, estimate(data, settings, facts, key, m.state, m.amount, m.labor), { state: m.state });
+      push(key, m.state, estimate(data, settings, facts, key, m.state, m.amount, m.labor), { state: m.state }, m.state);
     });
     const total = {};
     KEYS.forEach(k => { total[k] = out.reduce((s, l) => s + l[k], 0); });

@@ -146,7 +146,7 @@
   function chip(p, g, key) {
     const m = marks(p)[key] || {}, line = g.work.lines.find(l => l.key === key);
     const miss = g.work.missing.find(x => x.startsWith(data.items[key].label + ":"));
-    if (line && line.yours) return `<span class="chip repair">Your cost ${money(line.typical)}</span>`;
+    if (line && line.yours) return `<span class="chip repair">${esc(line.how === "your price" ? levelName(key, line.level || line.state) + ": yours" : "Your cost")} ${money(line.typical)}</span>`;
     if (line && line.guess) return `<span class="chip guess">Guess: ${esc(levelName(key, line.level || line.state))} ${money(line.typical)}</span>`;
     if (line) return `<span class="chip ${line.state === "replace" || ["panels", "panel", "rewire", "repipe", "convert"].includes(line.level) ? "replace" : "repair"}">${esc(levelName(key, line.level || line.state))} ${money(line.typical)}</span>`;
     if (miss) return `<span class="chip repair">Needs a number</span>`;
@@ -172,6 +172,8 @@
   }
 
   function priceOf(p, g, key, level, m) {
+    const mine = (m.prices || {})[level || "addons"];
+    if (typeof mine === "number" && level) return "yours " + money(mine);
     let r;
     if (key === "electrical") r = Calc.electrical(data, g.st, g.f, level, m.circuits || 0, m.homes || null, m.labor);
     else if (key === "plumbing") r = Calc.plumbing(data, g.st, g.f, level, m.addons || [], m.homes || null, m.labor);
@@ -208,8 +210,17 @@
     const usual = Calc.usual(data, key, (line && (line.level || line.state)) || m.state || "replace") && g.st.labor === "ours";
     html += `<label class="f">Who does it</label><div class="seg">${[["", `Usual (${usual ? "ours" : "hired"})`], ["ours", "Ours: materials"], ["paid", "Hired"]].map(([v, t]) =>
       `<button class="${(m.labor || "") === v ? "on" : ""}" data-act="labor" data-key="${key}" data-val="${v}">${t}</button>`).join("")}</div>`;
-    html += `<div class="two"><div><label class="f">Your cost (replaces the estimate)</label><input inputmode="decimal" type="number" min="0" data-mark="cost" data-key="${key}" value="${m.cost ?? ""}"></div>
-      <div><label class="f">Estimate now</label><div style="padding:10px 0">${line ? `${money(line.typical)} <span class="muted">(${money(line.low)} to ${money(line.high)})</span>` : "-"}</div></div></div>`;
+    const at = line ? (line.level || line.state) : (key === "electrical" || key === "plumbing") ? (m.level && m.level !== "none" ? m.level : null) : (m.state && m.state !== "fine" ? m.state : null);
+    if (at && !(m.cost >= 0 && typeof m.cost === "number")) {
+      const mine = (m.prices || {})[at], est = Calc.lines(data, g.st, g.f, Object.assign({}, marks(p), { [key]: Object.assign({}, m, { prices: {} }) }), guesses(p)).lines.find(l => l.key === key);
+      html += `<label class="f">Price for ${esc(levelName(key, at))}: type your exact figure, or leave it on the estimate</label>
+        <div class="two"><input inputmode="decimal" type="number" min="0" data-price="${esc(at)}" data-key="${key}" value="${mine ?? ""}" placeholder="${est ? est.typical : ""}">
+        ${typeof mine === "number" ? `<button class="btn light" data-act="useestimate" data-key="${key}" data-val="${esc(at)}">Use estimate${est ? " " + money(est.typical) : ""}</button>`
+          : `<div class="muted" style="padding:4px 0">Estimate ${est ? `${money(est.typical)} (${money(est.low)} to ${money(est.high)})` : "-"}</div>`}</div>`;
+    } else if (typeof m.cost === "number" || key === "other") {
+      html += `<label class="f">Your cost for the whole item</label><div class="two"><input inputmode="decimal" type="number" min="0" data-mark="cost" data-key="${key}" value="${m.cost ?? ""}">
+        <button class="btn light" data-act="usecost" data-key="${key}">Use estimate</button></div>`;
+    } else html += `<div class="muted" style="margin-top:8px">Pick an option above to price it, or type your own figure once it is picked.</div>`;
     if (line && !line.yours) html += `<div class="muted">${line.materials ? "Materials only, your labor" : "Hired price"}</div>`;
     html += `<label class="f">Notes</label><textarea data-note="${key}">${esc(m.note || "")}</textarea>`;
     html += photoStrip(p, key);
@@ -344,6 +355,8 @@
     }
     else if (act === "addon") { const m = marks(p)[key] || {}, a = new Set(m.addons || []); a.has(t.dataset.val) ? a.delete(t.dataset.val) : a.add(t.dataset.val); setMark(p, key, { addons: [...a] }); }
     else if (act === "cooling") setMark(p, "ac", { cooling: (marks(p).ac || {}).cooling === t.dataset.val ? undefined : t.dataset.val });
+    else if (act === "useestimate") { const m = marks(p)[key] || {}, pr = Object.assign({}, m.prices); delete pr[t.dataset.val]; setMark(p, key, { prices: pr }); }
+    else if (act === "usecost") setMark(p, key, { cost: undefined });
     else if (act === "labor") setMark(p, key, { labor: t.dataset.val || undefined });
     else if (act === "roof") { ps(p.id).roof_type = t.dataset.val; save(); }
     else if (act === "resetvalue") { ps(p.id).value = null; save(); }
@@ -367,6 +380,13 @@
       note = `Saving ${files.length} photo${files.length > 1 ? "s" : ""}...`;
       for (const f of files) await putPhoto({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, prop: p.id, item: t.dataset.photos, time: Date.now(), blob: await shrink(f) });
       note = ""; return refreshPhotos(p.id);
+    }
+    if (t.dataset.price) {
+      const key = t.dataset.key, at = t.dataset.price, v = num(t.value), m = marks(p)[key] || {}, pr = Object.assign({}, m.prices);
+      if (v === undefined) delete pr[at]; else pr[at] = v;
+      const pick = key === "electrical" || key === "plumbing" ? { level: at === "addons" ? m.level : at }
+        : at === "convert" ? { state: "replace", cooling: "window" } : { state: at };  // your price means you have checked it
+      setMark(p, key, Object.assign({ prices: pr }, v === undefined ? {} : pick)); return render();
     }
     if (t.dataset.mark) { setMark(p, t.dataset.key, { [t.dataset.mark]: num(t.value) }); return render(); }
     if (t.dataset.fact) { const v = num(t.value), s = ps(p.id); if (v === undefined || v === p.facts[t.dataset.fact]) delete s.facts[t.dataset.fact]; else s.facts[t.dataset.fact] = v; save(); return render(); }

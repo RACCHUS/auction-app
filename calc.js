@@ -120,7 +120,7 @@
 
   /* The work lines for a property: what you marked, and the guesses for systems not yet checked.
      marks[key] = {state: "fine"|"repair"|"replace", amount, cost, prices: {level: your price}, labor, level (electrical, plumbing), circuits, homes, addons, cooling} */
-  function lines(data, settings, facts, marks, guess) {
+  function lines(data, settings, facts, marks, guess, extras) {
     const out = [], missing = [];
     const label = key => data.items[key].label;
     const push = (key, how, priced, extra, level) => {
@@ -176,6 +176,10 @@
       }
       if (m.state !== "repair" && m.state !== "replace") return;
       push(key, m.state, estimate(data, settings, facts, key, m.state, m.amount, m.labor), { state: m.state }, m.state);
+    });
+    (extras || []).forEach((x, i) => {  // your own items, each with its price
+      if (typeof x.price === "number" && x.price > 0)
+        out.push({ key: "extra", index: i, label: x.name || "Other item", how: "your price", low: x.price, typical: x.price, high: x.price, yours: true });
     });
     const total = {};
     KEYS.forEach(k => { total[k] = out.reduce((s, l) => s + l[k], 0); });

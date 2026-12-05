@@ -66,6 +66,9 @@
   .list a { display:block; text-decoration:none; color:inherit; }
   .notes li { margin-bottom:6px; font-size:14px; }
   .warn { background:#fff7e6; border-color:#f0d9a8; }
+  .flip { border:2px solid var(--line); background:#fff; border-radius:20px; padding:8px 14px; font-size:14px; min-width:84px; color:var(--fine); font-weight:600; }
+  .flip.on { border-color:var(--replace); background:#f8e1e1; color:var(--replace); }
+  .flip.on.guess { border-color:var(--guess); background:#ece8f6; color:var(--guess); }
   .viewer { position:fixed; inset:0; background:#000e; z-index:20; display:flex; flex-direction:column; }
   .viewer img { flex:1; object-fit:contain; width:100%; min-height:0; }
   .viewer .bar { display:flex; gap:8px; padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); }

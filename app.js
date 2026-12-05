@@ -92,7 +92,7 @@
   const worth = p => { const s = ps(p.id); return s.value !== null && s.value !== undefined ? s.value : (p.value && p.value.value) || null; };
   const monthly = p => { const s = ps(p.id); return s.monthly !== null && s.monthly !== undefined ? s.monthly : (p.monthly || settings().insurance_monthly); };
   function figures(p) {
-    const st = calcSettings(p), f = facts(p), work = Calc.lines(data, st, f, marks(p), guesses(p)), w = worth(p), m = monthly(p);
+    const st = calcSettings(p), f = facts(p), work = Calc.lines(data, st, f, marks(p), guesses(p), ps(p.id).extras), w = worth(p), m = monthly(p);
     const at = (profit, cost, value, keep) => value ? Calc.bid(st, value, cost, m, profit, keep) : null;
     const low = p.value && p.value.low && worth(p) === (p.value && p.value.value) ? p.value.low : null;
     return { st, f, work, w, m, low, at, bid: at(st.profit_pct, work.typical, w), worst: at(st.profit_pct, work.high, w),
@@ -112,12 +112,12 @@
   function renderHome() {
     const st = settings();
     const cards = all().map(p => {
-      const g = figures(p), checked = Object.keys(marks(p)).length;
+      const g = figures(p), checked = Object.keys(marks(p)).filter(k => BIG.includes(k) || k in QUICK).length;
       return `<div class="card list"><a href="#" data-act="open" data-id="${esc(p.id)}">
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.address)}</b><span class="chip ${p.source === "full" ? "fine" : "guess"}">${p.source === "full" ? "Full analysis" : "Quick estimate"}</span></div>
         <div class="three" style="margin-top:8px"><div><small class="muted">Bid at ${st.profit_pct}%</small><br><b>${money(g.bid)}</b></div>
         <div><small class="muted">Repairs</small><br><b>${money(g.work.typical)}</b></div><div><small class="muted">Fixed up</small><br><b>${money(g.w)}</b></div></div>
-        <div class="muted" style="margin-top:6px">${checked} of ${Object.keys(data.items).length} items marked${ps(p.id).result.outcome ? " · result recorded" : ""}</div></a></div>`;
+        <div class="muted" style="margin-top:6px">${checked} of ${BIG.length + Object.keys(QUICK).length} checked${ps(p.id).result.outcome ? " · result recorded" : ""}</div></a></div>`;
     }).join("");
     $app.innerHTML = `<header><div class="row"><h1>Auction checklist</h1><button data-act="settings">Settings</button></div></header>
       <main>${note ? `<div class="card warn">${esc(note)}</div>` : ""}
@@ -162,13 +162,41 @@
     return n ? n.split(":")[0] : level;
   }
 
+  // Checked first: the work that can move the cost by thousands, biggest first.
+  const BIG = ["roof", "structure", "electrical", "plumbing", "ac", "kitchen", "bathrooms", "floors", "exterior", "windows", "pests"];
+  // Quick checks: fine unless you switch on a problem, which adds the usual job.
+  const QUICK = { water_heater: "replace", paint: "replace", walls: "repair", cleanout: "replace", appliances: "replace", insulation: "replace", site: "replace" };
+  // Small things: added under Other with your own price, from a suggestion or typed.
+  const MINOR = ["trim", "dumpster"];
+
+  function counted(p, g, key) { return g.work.lines.some(l => l.key === key); }
+
+  function card(p, g, key, top) {
+    const it = data.items[key];
+    return `<div class="card item"><div class="top"><span class="name" data-act="toggle" data-key="${key}">${esc(it.label)}</span>${top}
+      <span class="muted" data-act="toggle" data-key="${key}">${(photoCache[p.id] || []).filter(r => r.item === key).length ? "📷" : ""} ${view.open[key] ? "▲" : "▼"}</span></div>
+      ${view.open[key] ? `<div class="body">${itemBody(p, g, key, it)}</div>` : ""}</div>`;
+  }
+
   function tabCheck(p, g) {
-    const groups = { outside: "Outside", inside: "Inside", systems: "Systems", other: "Other" };
-    return Object.entries(groups).map(([grp, title]) => `<h2>${title}</h2>` + Object.entries(data.items).filter(([, it]) => it.group === grp)
-      .map(([key, it]) => `<div class="card item"><div class="top" data-act="toggle" data-key="${key}"><span class="name">${esc(it.label)}</span>${chip(p, g, key)}
-        <span class="muted">${(photoCache[p.id] || []).filter(r => r.item === key).length ? "📷" : ""}</span></div>
-        ${view.open[key] ? `<div class="body">${itemBody(p, g, key, it)}</div>` : ""}</div>`).join("")).join("") +
-      `<p class="muted">Guesses (purple) come from the year built and permits. They count in the bid until you mark the item.</p>`;
+    const s = ps(p.id), shown = new Set([...BIG, ...Object.keys(QUICK)]);
+    let html = `<h2>1. Big costs: check these first</h2>` + BIG.filter(k => data.items[k]).map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
+    html += `<h2>2. Quick checks: switch on only if something is wrong</h2>` + Object.keys(QUICK).filter(k => data.items[k]).map(k => {
+      const on = counted(p, g, k), line = g.work.lines.find(l => l.key === k);
+      return card(p, g, k, `<button class="flip ${on ? "on" : ""} ${line && line.guess ? "guess" : ""}" data-act="flip" data-key="${k}">${on ? `${line.guess ? "Guess" : "Problem"} ${money(line.typical)}` : "OK"}</button>`);
+    }).join("");
+    // Anything else already marked (from the workspace or before this layout) stays visible.
+    const rest = Object.keys(marks(p)).filter(k => !shown.has(k) && data.items[k] && (counted(p, g, k) || g.work.missing.some(x => x.startsWith(data.items[k].label + ":"))));
+    html += `<h2>3. Other: small things, with your price</h2>` + rest.map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
+    html += (s.extras || []).map((x, i) => `<div class="card"><div class="two"><input data-extra="name" data-i="${i}" value="${esc(x.name || "")}" placeholder="What it is">
+        <input inputmode="decimal" type="number" min="0" data-extra="price" data-i="${i}" value="${x.price ?? ""}" placeholder="Price"></div>
+        <div style="display:flex;gap:8px;margin-top:6px"><input data-extra="note" data-i="${i}" value="${esc(x.note || "")}" placeholder="Note"><button class="btn light" data-act="dropextra" data-i="${i}">✕</button></div></div>`).join("");
+    const ideas = MINOR.filter(k => data.items[k]).map(k => {
+      const r = Calc.estimate(data, g.st, g.f, k, "replace", null, null);
+      return `<button class="btn light" data-act="addextra" data-name="${esc(data.items[k].label)}" data-price="${r && r.typical ? r.typical : ""}">+ ${esc(data.items[k].label)}${r && r.typical ? " ~" + money(r.typical) : ""}</button>`;
+    }).join(" ");
+    html += `<div class="choices"><button class="btn" data-act="addextra" data-name="" data-price="">+ Add an item</button></div><div class="muted">Suggestions: </div><div class="photos">${ideas}</div>`;
+    return html + `<p class="muted">Purple means a guess from the year built and permits. It counts in the bid until you mark the item.</p>`;
   }
 
   function priceOf(p, g, key, level, m) {
@@ -256,7 +284,7 @@
       <div class="two"><div><label class="f">Holding cost a month</label><input inputmode="decimal" type="number" data-field="monthly" value="${s.monthly ?? ""}" placeholder="${Math.round(p.monthly || st.insurance_monthly)}"></div>
       <div><label class="f">Liens and back taxes</label><input inputmode="decimal" type="number" data-field="liens" value="${s.liens ?? ""}" placeholder="0"></div></div>
       <p class="muted">${esc(p.monthly_words || "Insurance only; property tax not counted. Type the full monthly cost if you know it.")}</p></div>`;
-    html += `<div class="card"><b>Work in the bid</b><table>${g.work.lines.map(l => `<tr><td>${esc(l.label)}<div class="muted">${esc(levelName(l.key, l.level || l.state))}${l.guess ? " (guess)" : ""}${l.yours ? "" : l.materials ? ", materials only" : ", hired"}</div></td><td class="n">${money(l.typical)}</td></tr>`).join("")}
+    html += `<div class="card"><b>Work in the bid</b><table>${g.work.lines.map(l => `<tr><td>${esc(l.label)}<div class="muted">${l.key === "extra" ? "your item" : esc(levelName(l.key, l.level || l.state))}${l.guess ? " (guess)" : ""}${l.yours ? "" : l.materials ? ", materials only" : ", hired"}</div></td><td class="n">${money(l.typical)}</td></tr>`).join("")}
       <tr><td><b>Total</b></td><td class="n"><b>${money(g.work.typical)}</b></td></tr></table>
       ${g.work.missing.length ? `<p class="muted">No cost yet: ${esc(g.work.missing.join("; "))}</p>` : ""}</div>`;
     if (p.source !== "full") html += `<button class="btn light wide" data-act="delete">Delete this house</button>`;
@@ -355,6 +383,12 @@
     }
     else if (act === "addon") { const m = marks(p)[key] || {}, a = new Set(m.addons || []); a.has(t.dataset.val) ? a.delete(t.dataset.val) : a.add(t.dataset.val); setMark(p, key, { addons: [...a] }); }
     else if (act === "cooling") setMark(p, "ac", { cooling: (marks(p).ac || {}).cooling === t.dataset.val ? undefined : t.dataset.val });
+    else if (act === "flip") {
+      const on = counted(p, figures(p), key);
+      setMark(p, key, { state: on ? "fine" : QUICK[key] });
+    }
+    else if (act === "addextra") { const s = ps(p.id); (s.extras = s.extras || []).push({ name: t.dataset.name, price: num(t.dataset.price) }); save(); }
+    else if (act === "dropextra") { ps(p.id).extras.splice(Number(t.dataset.i), 1); save(); }
     else if (act === "useestimate") { const m = marks(p)[key] || {}, pr = Object.assign({}, m.prices); delete pr[t.dataset.val]; setMark(p, key, { prices: pr }); }
     else if (act === "usecost") setMark(p, key, { cost: undefined });
     else if (act === "labor") setMark(p, key, { labor: t.dataset.val || undefined });
@@ -380,6 +414,10 @@
       note = `Saving ${files.length} photo${files.length > 1 ? "s" : ""}...`;
       for (const f of files) await putPhoto({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, prop: p.id, item: t.dataset.photos, time: Date.now(), blob: await shrink(f) });
       note = ""; return refreshPhotos(p.id);
+    }
+    if (t.dataset.extra) {
+      const x = ps(p.id).extras[Number(t.dataset.i)];
+      x[t.dataset.extra] = t.dataset.extra === "price" ? num(t.value) : t.value; save(); return render();
     }
     if (t.dataset.price) {
       const key = t.dataset.key, at = t.dataset.price, v = num(t.value), m = marks(p)[key] || {}, pr = Object.assign({}, m.prices);
@@ -442,7 +480,7 @@
     const payload = {
       app: "auction-checklist", data_version: data.version, shared: new Date().toISOString(), id: p.id, address: p.address, source: p.source,
       facts: g.f, facts_changed: s.facts, value: { yours: s.value, analysis: p.value || null, used: g.w },
-      marks: marks(p), marks_changed: s.marks, notes: s.notes, result: s.result,
+      marks: marks(p), marks_changed: s.marks, extras: s.extras || [], notes: s.notes, result: s.result,
       settings: g.st, monthly: g.m, liens: s.liens || 0,
       work: g.work.lines.map(l => ({ key: l.key, level: l.level || l.state, guess: !!l.guess, yours: !!l.yours, materials: !!l.materials, low: l.low, typical: l.typical, high: l.high })),
       missing: g.work.missing, bid: { profit_pct: g.st.profit_pct, highest: g.bid, if_costs_run_high: g.worst, with_premium: g.bid && g.bid * (1 + g.st.premium_pct / 100) },

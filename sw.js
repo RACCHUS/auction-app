@@ -1,6 +1,6 @@
 /* Keeps the app working with no signal. The app's files are served from the cache and refreshed in the background;
    data.json is fetched fresh by the app and saved on the phone. */
-const VERSION = "fa-20261205-062222";
+const VERSION = "fa-20261205-062807";
 const SHELL = ["./", "index.html", "app.js", "calc.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

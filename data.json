@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 11:07",
+ "version": "2026-12-05 11:17",
  "auction": "Sterling auctions, in order",
  "settings": {
   "profit_pct": 15,
@@ -1197,13 +1197,13 @@
     "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($121,000), over 16 auctions since 2024"
    },
    "liens": 0,
-   "liens_basis": "",
+   "liens_basis": "No back taxes: 2023 to 2025 paid; the 2026 bill ($2,749.72) is not due until March 31, 2027 and is split at closing (St. Lucie Tax Collector, checked December 5, 2026). The code case fine is not known yet and is not counted",
    "research": [
     "AUCTION: Hubzu online auction (bank-owned), not Sterling. Starting bid $67,900. Read December 5, 2026 at about 11am with 2 days 1 hour 48 minutes left, so it ends Monday December 7 around 1pm; Hubzu's dynamic bidding can extend it. Bid at hubzu.com",
     "TERMS (Hubzu listing, December 5, 2026): buyer's premium 5% of the bid or $1,000, whichever is more, paid at closing (counted in the bid). Deposit 3% of the bid or $3,000, whichever is more. Sold as-is, no inspection contingency, no seller disclosures. Financing considered but no financing contingency. Sold subject to the seller's approval, and the seller can bid against you up to its reserve. Vacant: request the lockbox code on Hubzu to see it",
     "LISTING SAYS it needs a roof, ceilings, floors and cosmetic work. 2 bed, 1 bath plus a den, 738 sq ft, built 1950, wood frame with wood siding, central air (per the MLS). On the market about 172 days: $140,000 short sale earlier, then $119,600, $112,000, $103,000 and $97,000 before this auction",
     "CODE CASE CE-2025-00515 (City of Fort Pierce), opened August 26, 2025, status Fines Pending: an accessory structure in violation (IPMC 302.7; the trash-can violation was resolved). Compliance was due September 20, 2025. No fees are posted yet, but fines can be set and recorded as a lien. Ask the city, or get a municipal lien search, before bidding. Fixing the structure is not priced: look at it",
-    "TAXES: current. 2025 paid; 2026 bill $2,749.72 not due until March 31, 2027 and normally split at closing. Not counted as back taxes (St. Lucie Tax Collector, checked December 5, 2026)",
+    "TAXES: no back taxes owed. 2023 paid ($69.00). 2024 paid ($123.98; a tax certificate sold on it was redeemed July 3, 2025). 2025 paid ($3,004.14, May 2026). 2026 bill $2,749.72 not due yet (late after March 31, 2027); normally split at closing, the bank paying for its days and you from closing on, already in the bid as holding cost. The only possible amount owed on the property is the city code fine on CE-2025-00515, which is not a tax bill (St. Lucie Tax Collector, checked December 5, 2026)",
     "THE BANK took it in January 2026 ($70,100 transfer on the county roll). A bank sale usually comes with a special warranty deed; check the purchase agreement on Hubzu for title terms",
     "WOOD FRAME from 1950: look for termite damage, and at the pipes, panel and A/C, which are guessed from age",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",

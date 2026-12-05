@@ -87,7 +87,7 @@
   }
   function calcSettings(p) {
     const s = ps(p.id);
-    return Object.assign(settings(), { liens: s.liens || 0 }, s.roof_type ? { roof_type: s.roof_type } : {});
+    return Object.assign(settings(), { liens: s.liens !== null && s.liens !== undefined ? s.liens : (p.liens || 0) }, s.roof_type ? { roof_type: s.roof_type } : {});
   }
   const worth = p => { const s = ps(p.id); return s.value !== null && s.value !== undefined ? s.value : (p.value && p.value.value) || null; };
   const monthly = p => { const s = ps(p.id); return s.monthly !== null && s.monthly !== undefined ? s.monthly : (p.monthly || settings().insurance_monthly); };
@@ -311,7 +311,8 @@
       `<div><label class="f">${t}</label><input inputmode="decimal" type="number" data-fact="${k}" value="${g.f[k] ?? ""}"></div>`).join("")}</div>
       ${p.facts_source ? `<p class="muted">${esc(p.facts_source)}</p>` : ""}
       <div class="two"><div><label class="f">Holding cost a month</label><input inputmode="decimal" type="number" data-field="monthly" value="${s.monthly ?? ""}" placeholder="${Math.round(p.monthly || st.insurance_monthly)}"></div>
-      <div><label class="f">Liens and back taxes</label><input inputmode="decimal" type="number" data-field="liens" value="${s.liens ?? ""}" placeholder="0"></div></div>
+      <div><label class="f">Liens and back taxes</label><input inputmode="decimal" type="number" data-field="liens" value="${s.liens ?? ""}" placeholder="${p.liens || 0}"></div></div>
+      ${p.liens_basis ? `<p class="muted">Back taxes and liens: ${esc(p.liens_basis)}</p>` : ""}
       <p class="muted">${esc(p.monthly_words || "Insurance only; property tax not counted. Type the full monthly cost if you know it.")}</p></div>`;
     html += `<div class="card"><b>Work in the bid</b><table>${g.work.lines.map(l => `<tr><td><span class="dot t-${l.yours ? "yours" : l.guess ? "guess" : costTone(l.typical)}"></span>${esc(l.label)}<div class="muted">${l.key === "extra" ? "your item" : esc(levelName(l.key, l.level || l.state))}${l.guess ? " (guess)" : ""}${l.yours ? "" : l.materials ? ", materials only" : ", hired"}</div></td><td class="n">${money(l.typical)}</td></tr>`).join("")}
       <tr><td><b>Total</b></td><td class="n"><b>${money(g.work.typical)}</b></td></tr></table>
@@ -322,7 +323,7 @@
 
   function tabBefore(p) {
     const s = ps(p.id);
-    return `${p.research && p.research.length ? `<div class="card"><b>From the research</b><ul class="notes">${p.research.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
+    return `${p.research && p.research.length ? `<div class="card"><b>From the research</b><ul class="notes">${p.research.map(r => /^[A-Z ]+[:(]/.test(r) ? `<li><b>${esc(r)}</b></li>` : `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
       ${p.value && p.value.basis ? `<div class="card"><b>Fixed-up value</b><div class="muted">${esc(p.value.basis)}</div></div>` : ""}
       <div class="card"><label class="f">Your notes before the auction</label><textarea style="min-height:160px" data-pnote="before">${esc(s.notes.before)}</textarea></div>`;
   }

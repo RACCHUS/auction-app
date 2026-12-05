@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 06:53",
+ "version": "2026-12-05 07:06",
  "auction": "Sterling, Saturday December 5, 2026",
  "settings": {
   "profit_pct": 15,
@@ -869,7 +869,10 @@
     "since": "2024",
     "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($128,000), over 16 auctions since 2024"
    },
+   "liens": 6434.0,
+   "liens_basis": "Unpaid property taxes: 2025 bill $3,481.48 (delinquent; tax certificate #1102 sold June 1, 2026) and 2026 bill $2,952.52. Counted unless Sterling confirms in writing that closing pays them (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
    "research": [
+    "TAXES: $6,434.00 unpaid. 2025 bill $3,481.48 is delinquent and tax certificate #1102 was sold on it June 1, 2026; 2026 bill $2,952.52 unpaid. 2022 to 2024 were paid. Counted in the bid as back taxes (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
     "Subdivision: Southern Pines (Florida tax roll 2026)",
     "Construction: Masonry (Florida tax roll 2026)",
@@ -882,7 +885,6 @@
     "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $3,302), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
     "Not in the bid: Utilities, lawn care and loan interest while you hold it",
     "Not in the bid: Your closing costs. Enter them as a percent of the price",
-    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
     "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
    ]
   },
@@ -931,6 +933,9 @@
     },
     "cleanout": {
      "state": "replace"
+    },
+    "site": {
+     "state": "replace"
     }
    },
    "guesses": {
@@ -965,7 +970,12 @@
     "since": "2024",
     "basis": "what past Sterling winners would have bid: their bids were 54% to 82% of this tool's plain estimate ($140,000), over 16 auctions since 2024"
    },
+   "liens": 7332.6,
+   "liens_basis": "Unpaid property taxes: 2025 bill $3,946.55 (delinquent; tax certificate #1246 sold June 1, 2026) and 2026 bill $3,386.05. Counted unless Sterling confirms in writing that closing pays them (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
    "research": [
+    "TAXES: $7,332.60 unpaid. 2025 bill $3,946.55 is delinquent and tax certificate #1246 was sold on it June 1, 2026; 2026 bill $3,386.05 unpaid. 2022 and 2023 were also paid late through tax certificates. Counted in the bid as back taxes (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
+    "CODE CASE CE-2026-00368 (City of Fort Pierce), opened May 28, 2026, still open: a fallen tree on the property and the neighbor's, not cleaned up. Four violations: landscape maintenance, a nuisance object, a refrigerator or icebox left outside (high priority), and protective treatment of outside surfaces (paint). Compliance was due July 20, 2026; the follow-up inspection is still listed for that date. No fees or fines are posted. Fines can be added by the Special Magistrate and recorded as a lien, so ask the city before closing",
+    "In the work: the tree under Yard (the usual yard job, $3,500 hired, until you have a quote), the refrigerator under Clean-out, the paint under Outside walls",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
     "Subdivision: Mustaine`S (Florida tax roll 2026)",
     "Construction: Masonry (Florida tax roll 2026)",
@@ -978,7 +988,6 @@
     "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000; the living area alone allows $2,400), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
     "Not in the bid: Utilities, lawn care and loan interest while you hold it",
     "Not in the bid: Your closing costs. Enter them as a percent of the price",
-    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
     "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
    ]
   },
@@ -1050,7 +1059,11 @@
     }
    },
    "past_winners": null,
+   "liens": 0,
+   "liens_basis": "",
    "research": [
+    "TAXES: paid in full, including the 2026 bill paid November 25, 2026 (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
+    "No code cases found since June 2024",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
     "Subdivision: Lincoln Hts. (Florida tax roll 2026)",
     "Construction: Masonry (Florida tax roll 2026)",

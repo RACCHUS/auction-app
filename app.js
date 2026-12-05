@@ -114,7 +114,7 @@
     const cards = all().map(p => {
       const g = figures(p), checked = Object.keys(marks(p)).filter(k => BIG.includes(k) || k in QUICK).length;
       return `<div class="card list"><a href="#" data-act="open" data-id="${esc(p.id)}">
-        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.address)}</b><span class="chip ${p.source === "full" ? "fine" : "guess"}">${p.source === "full" ? "Full analysis" : "Quick estimate"}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.address)}</b><span class="chip ${p.source === "full" ? "t-brand" : "t-unset"}">${p.source === "full" ? "Full analysis" : "Quick estimate"}</span></div>
         <div class="three" style="margin-top:8px"><div><small class="muted">Bid at ${st.profit_pct}%</small><br><b>${money(g.bid)}</b></div>
         <div><small class="muted">Repairs</small><br><b>${money(g.work.typical)}</b></div><div><small class="muted">Fixed up</small><br><b>${money(g.w)}</b></div></div>
         <div class="muted" style="margin-top:6px">${checked} of ${BIG.length + Object.keys(QUICK).length} checked${ps(p.id).result.outcome ? " · result recorded" : ""}</div></a></div>`;
@@ -143,16 +143,23 @@
       <main><div class="tabs">${tabs.map(([k, n]) => `<button class="${view.tab === k ? "on" : ""}" data-act="tab" data-tab="${k}">${n}</button>`).join("")}</div>${body}</main>`;
   }
 
-  function chip(p, g, key) {
+  /* One color for each status, used everywhere: gray not checked, green fine, amber a repair, red a major job,
+     purple a guess, blue your own price. */
+  const MAJOR_AT = 5000;  // red from here up: the work that moves a bid most
+  const costTone = cost => cost >= MAJOR_AT ? "replace" : "repair";
+  function status(p, g, key) {
     const m = marks(p)[key] || {}, line = g.work.lines.find(l => l.key === key);
     const miss = g.work.missing.find(x => x.startsWith(data.items[key].label + ":"));
-    if (line && line.yours) return `<span class="chip repair">${esc(line.how === "your price" ? levelName(key, line.level || line.state) + ": yours" : "Your cost")} ${money(line.typical)}</span>`;
-    if (line && line.guess) return `<span class="chip guess">Guess: ${esc(levelName(key, line.level || line.state))} ${money(line.typical)}</span>`;
-    if (line) return `<span class="chip ${line.state === "replace" || ["panels", "panel", "rewire", "repipe", "convert"].includes(line.level) ? "replace" : "repair"}">${esc(levelName(key, line.level || line.state))} ${money(line.typical)}</span>`;
-    if (miss) return `<span class="chip repair">Needs a number</span>`;
-    if (m.state === "fine" || m.level === "none") return `<span class="chip fine">Fine</span>`;
-    return `<span class="chip">Not checked</span>`;
+    if (line && line.yours) return { tone: "yours", text: (line.how === "your price" ? levelName(key, line.level || line.state) + ": yours " : "Your cost ") + money(line.typical) };
+    if (line && line.guess) return { tone: "guess", text: `Guess: ${levelName(key, line.level || line.state)} ${money(line.typical)}` };
+    if (line) return { tone: costTone(line.typical), text: `${levelName(key, line.level || line.state)} ${money(line.typical)}` };
+    if (miss) return { tone: "repair", text: "Needs a number" };
+    if (m.state === "fine" || m.level === "none") return { tone: "fine", text: "Fine" };
+    return { tone: "unset", text: "Not checked" };
   }
+  function chip(p, g, key) { const s = status(p, g, key); return `<span class="chip t-${s.tone}">${esc(s.text)}</span>`; }
+  const LEGEND = `<div class="legend">${[["unset", "Not checked"], ["fine", "Fine"], ["repair", "Repair"], ["replace", "Major"], ["guess", "Guess"], ["yours", "Your price"]]
+    .map(([t, n]) => `<span class="chip t-${t}">${n}</span>`).join("")}</div>`;
   const SHORT = { electrical: { repairs: "Small repairs", circuit: "New circuit", panel: "One panel", panels: "Both panels", rewire: "Rewire + panels", none: "Fine" },
                   plumbing: { repairs: "Small repairs", partial: "Part of the house", repipe: "Repipe", none: "Fine" } };
   function levelName(key, level) {
@@ -173,22 +180,27 @@
 
   function card(p, g, key, top) {
     const it = data.items[key];
-    return `<div class="card item"><div class="top"><span class="name" data-act="toggle" data-key="${key}">${esc(it.label)}</span>${top}
+    return `<div class="card item t-${status(p, g, key).tone}"><div class="top"><span class="name" data-act="toggle" data-key="${key}">${esc(it.label)}</span>${top}
       <span class="muted" data-act="toggle" data-key="${key}">${(photoCache[p.id] || []).filter(r => r.item === key).length ? "📷" : ""} ${view.open[key] ? "▲" : "▼"}</span></div>
       ${view.open[key] ? `<div class="body">${itemBody(p, g, key, it)}</div>` : ""}</div>`;
   }
 
   function tabCheck(p, g) {
     const s = ps(p.id), shown = new Set([...BIG, ...Object.keys(QUICK)]);
-    let html = `<h2>1. Big costs: check these first</h2>` + BIG.filter(k => data.items[k]).map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
-    html += `<h2>2. Quick checks: switch on only if something is wrong</h2>` + Object.keys(QUICK).filter(k => data.items[k]).map(k => {
-      const on = counted(p, g, k), line = g.work.lines.find(l => l.key === k);
-      return card(p, g, k, `<button class="flip ${on ? "on" : ""} ${line && line.guess ? "guess" : ""}" data-act="flip" data-key="${k}">${on ? `${line.guess ? "Guess" : "Problem"} ${money(line.typical)}` : "OK"}</button>`);
+    const done = keys => keys.filter(k => status(p, g, k).tone !== "unset" && status(p, g, k).tone !== "guess").length;
+    const head = (n, title, keys) => `<h2 class="sec"><span class="num">${n}</span>${title}${keys ? `<span class="count">${done(keys)} of ${keys.length}</span>` : ""}</h2>`;
+    const big = BIG.filter(k => data.items[k]), quick = Object.keys(QUICK).filter(k => data.items[k]);
+    let html = LEGEND + head(1, "Big costs: check these first", big) + big.map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
+    html += head(2, "Quick checks: OK, or a problem", quick) + quick.map(k => {
+      const st = status(p, g, k), line = g.work.lines.find(l => l.key === k), m = marks(p)[k] || {};
+      const fine = m.state === "fine", problem = !!line && !line.guess;
+      return card(p, g, k, `<div class="pair"><button class="${fine ? "on t-fine" : ""}" data-act="quick" data-key="${k}" data-val="fine">OK</button>
+        <button class="${problem ? "on t-" + st.tone : line && line.guess ? "t-guess hint" : ""}" data-act="quick" data-key="${k}" data-val="problem">${line ? (line.guess ? "Guess " : "") + money(line.typical) : "Problem"}</button></div>`);
     }).join("");
     // Anything else already marked (from the workspace or before this layout) stays visible.
     const rest = Object.keys(marks(p)).filter(k => !shown.has(k) && data.items[k] && (counted(p, g, k) || g.work.missing.some(x => x.startsWith(data.items[k].label + ":"))));
-    html += `<h2>3. Other: small things, with your price</h2>` + rest.map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
-    html += (s.extras || []).map((x, i) => `<div class="card"><div class="two"><input data-extra="name" data-i="${i}" value="${esc(x.name || "")}" placeholder="What it is">
+    html += head(3, "Other: small things, with your price") + rest.map(k => card(p, g, k, `<span data-act="toggle" data-key="${k}">${chip(p, g, k)}</span>`)).join("");
+    html += (s.extras || []).map((x, i) => `<div class="card item-extra t-yours"><div class="two"><input data-extra="name" data-i="${i}" value="${esc(x.name || "")}" placeholder="What it is">
         <input inputmode="decimal" type="number" min="0" data-extra="price" data-i="${i}" value="${x.price ?? ""}" placeholder="Price"></div>
         <div style="display:flex;gap:8px;margin-top:6px"><input data-extra="note" data-i="${i}" value="${esc(x.note || "")}" placeholder="Note"><button class="btn light" data-act="dropextra" data-i="${i}">✕</button></div></div>`).join("");
     const ideas = MINOR.filter(k => data.items[k]).map(k => {
@@ -196,7 +208,7 @@
       return `<button class="btn light" data-act="addextra" data-name="${esc(data.items[k].label)}" data-price="${r && r.typical ? r.typical : ""}">+ ${esc(data.items[k].label)}${r && r.typical ? " ~" + money(r.typical) : ""}</button>`;
     }).join(" ");
     html += `<div class="choices"><button class="btn" data-act="addextra" data-name="" data-price="">+ Add an item</button></div><div class="muted">Suggestions: </div><div class="photos">${ideas}</div>`;
-    return html + `<p class="muted">Purple means a guess from the year built and permits. It counts in the bid until you mark the item.</p>`;
+    return html + `<p class="muted">Purple is a guess from the year built and permits. It counts in the bid until you mark the item. Section counts leave out guesses and items not checked.</p>`;
   }
 
   function priceOf(p, g, key, level, m) {
@@ -215,16 +227,16 @@
     let html = `<div class="muted" style="margin-bottom:8px">${esc(it.hint)}</div>`;
     if (key === "electrical" || key === "plumbing") {
       const level = m.level || (m.state === "fine" ? "none" : "");
-      html += `<div class="choices">${btn("", "Not checked", "unset", !level, gs ? "guess: " + levelName(key, gs.level) : "")}${btn("none", "Fine", "fine", level === "none")}` +
-        Object.keys(it.levels).map(l => btn(l, levelName(key, l), ["repairs", "circuit"].includes(l) ? "repair" : "replace", level === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
+      html += `<div class="choices">${btn("", "Not checked", gs && gs.level ? "guess" : "unset", !level, gs && gs.level ? "guess: " + levelName(key, gs.level) : "")}${btn("none", "Fine", "fine", level === "none")}` +
+        Object.keys(it.levels).map(l => btn(l, levelName(key, l), level === l ? status(p, g, key).tone : "repair", level === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
       if (key === "electrical") html += `<label class="f">Extra new circuits</label><input inputmode="numeric" type="number" min="0" data-mark="circuits" data-key="${key}" value="${esc(m.circuits || "")}">`;
       if (key === "plumbing") html += `<label class="f">Also needs</label><div class="choices">` + Object.keys(it.addons).map(a =>
         `<button class="replace ${(m.addons || []).includes(a) ? "on" : ""}" data-act="addon" data-key="${key}" data-val="${a}">${esc(it.addon_names[a].split(",")[0])}<small>${priceOf(p, g, key, null, { addons: [a] })}</small></button>`).join("") + `</div>`;
       html += `<label class="f">How many homes it covers (blank: all ${g.f.units || 1})</label><input inputmode="numeric" type="number" min="1" data-mark="homes" data-key="${key}" value="${esc(m.homes || "")}">`;
     } else {
       const state = m.state || "";
-      html += `<div class="choices">${btn("", "Not checked", "unset", !state, gs && gs.level ? "guess: " + levelName(key, gs.level) : "")}${btn("fine", "Fine", "fine", state === "fine")}` +
-        ["repair", "replace"].filter(l => it.levels[l]).map(l => btn(l, l === "repair" ? "Repair" : "Replace", l, state === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
+      html += `<div class="choices">${btn("", "Not checked", gs && gs.level ? "guess" : "unset", !state, gs && gs.level ? "guess: " + levelName(key, gs.level) : "")}${btn("fine", "Fine", "fine", state === "fine")}` +
+        ["repair", "replace"].filter(l => it.levels[l]).map(l => btn(l, l === "repair" ? "Repair" : "Replace", state === l ? status(p, g, key).tone : "repair", state === l, priceOf(p, g, key, l, m))).join("") + `</div>`;
       if (key === "ac") html += `<label class="f">Cooling</label><div class="seg">${["central", "window"].map(c =>
         `<button class="${m.cooling === c ? "on" : ""}" data-act="cooling" data-key="ac" data-val="${c}">${c === "central" ? "Central air" : "Window units"}</button>`).join("")}</div>`;
       if (key === "roof") { const rt = calcSettings(p).roof_type; html += `<label class="f">New roof priced as</label><div class="seg">${["shingle", "metal"].map(c =>
@@ -234,7 +246,7 @@
       if (per && per !== "job") html += `<label class="f">How many ${esc(data.per_names[per])} (blank: ${Calc.count(g.f, per) || "unknown"})</label>
         <input inputmode="decimal" type="number" min="0" data-mark="amount" data-key="${key}" value="${esc(m.amount || "")}">`;
     }
-    if (gs && gs.why && !line?.yours) html += `<div class="why">Guess: ${esc(gs.why)}</div>`;
+    if (gs && gs.why && line && line.guess) html += `<div class="why">Guess: ${esc(gs.why)}</div>`;
     const usual = Calc.usual(data, key, (line && (line.level || line.state)) || m.state || "replace") && g.st.labor === "ours";
     html += `<label class="f">Who does it</label><div class="seg">${[["", `Usual (${usual ? "ours" : "hired"})`], ["ours", "Ours: materials"], ["paid", "Hired"]].map(([v, t]) =>
       `<button class="${(m.labor || "") === v ? "on" : ""}" data-act="labor" data-key="${key}" data-val="${v}">${t}</button>`).join("")}</div>`;
@@ -284,7 +296,7 @@
       <div class="two"><div><label class="f">Holding cost a month</label><input inputmode="decimal" type="number" data-field="monthly" value="${s.monthly ?? ""}" placeholder="${Math.round(p.monthly || st.insurance_monthly)}"></div>
       <div><label class="f">Liens and back taxes</label><input inputmode="decimal" type="number" data-field="liens" value="${s.liens ?? ""}" placeholder="0"></div></div>
       <p class="muted">${esc(p.monthly_words || "Insurance only; property tax not counted. Type the full monthly cost if you know it.")}</p></div>`;
-    html += `<div class="card"><b>Work in the bid</b><table>${g.work.lines.map(l => `<tr><td>${esc(l.label)}<div class="muted">${l.key === "extra" ? "your item" : esc(levelName(l.key, l.level || l.state))}${l.guess ? " (guess)" : ""}${l.yours ? "" : l.materials ? ", materials only" : ", hired"}</div></td><td class="n">${money(l.typical)}</td></tr>`).join("")}
+    html += `<div class="card"><b>Work in the bid</b><table>${g.work.lines.map(l => `<tr><td><span class="dot t-${l.yours ? "yours" : l.guess ? "guess" : costTone(l.typical)}"></span>${esc(l.label)}<div class="muted">${l.key === "extra" ? "your item" : esc(levelName(l.key, l.level || l.state))}${l.guess ? " (guess)" : ""}${l.yours ? "" : l.materials ? ", materials only" : ", hired"}</div></td><td class="n">${money(l.typical)}</td></tr>`).join("")}
       <tr><td><b>Total</b></td><td class="n"><b>${money(g.work.typical)}</b></td></tr></table>
       ${g.work.missing.length ? `<p class="muted">No cost yet: ${esc(g.work.missing.join("; "))}</p>` : ""}</div>`;
     if (p.source !== "full") html += `<button class="btn light wide" data-act="delete">Delete this house</button>`;
@@ -383,9 +395,11 @@
     }
     else if (act === "addon") { const m = marks(p)[key] || {}, a = new Set(m.addons || []); a.has(t.dataset.val) ? a.delete(t.dataset.val) : a.add(t.dataset.val); setMark(p, key, { addons: [...a] }); }
     else if (act === "cooling") setMark(p, "ac", { cooling: (marks(p).ac || {}).cooling === t.dataset.val ? undefined : t.dataset.val });
-    else if (act === "flip") {
-      const on = counted(p, figures(p), key);
-      setMark(p, key, { state: on ? "fine" : QUICK[key] });
+    else if (act === "quick") {
+      const m = marks(p)[key] || {}, want = t.dataset.val === "fine" ? "fine" : QUICK[key];
+      const problem = !!figures(p).work.lines.find(l => l.key === key && !l.guess);
+      const already = want === "fine" ? m.state === "fine" : problem;
+      setMark(p, key, { state: already ? undefined : want });  // tapping the chosen one again clears it
     }
     else if (act === "addextra") { const s = ps(p.id); (s.extras = s.extras || []).push({ name: t.dataset.name, price: num(t.dataset.price) }); save(); }
     else if (act === "dropextra") { ps(p.id).extras.splice(Number(t.dataset.i), 1); save(); }

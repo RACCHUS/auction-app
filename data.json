@@ -1,5 +1,5 @@
 {
- "version": "2026-12-05 07:06",
+ "version": "2026-12-05 07:16",
  "auction": "Sterling, Saturday December 5, 2026",
  "settings": {
   "profit_pct": 15,
@@ -872,6 +872,8 @@
    "liens": 6434.0,
    "liens_basis": "Unpaid property taxes: 2025 bill $3,481.48 (delinquent; tax certificate #1102 sold June 1, 2026) and 2026 bill $2,952.52. Counted unless Sterling confirms in writing that closing pays them (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
    "research": [
+    "FORECLOSURE: the lender (1st Financial Group of Broward) filed foreclosure case 2026CA002457; notice of lis pendens recorded October 23, 2026 (OR 5548/2512). Its mortgage of $415,000 (November 5, 2024, OR 5229/2456) covers this house and three other lots. Bid only if Sterling confirms in writing that closing pays the lender and this lot is released from the mortgage and the case. The bid does not count the mortgage (St. Lucie Clerk official records, checked December 5, 2026)",
+    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
     "TAXES: $6,434.00 unpaid. 2025 bill $3,481.48 is delinquent and tax certificate #1102 was sold on it June 1, 2026; 2026 bill $2,952.52 unpaid. 2022 to 2024 were paid. Counted in the bid as back taxes (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
     "Subdivision: Southern Pines (Florida tax roll 2026)",
@@ -973,6 +975,8 @@
    "liens": 7332.6,
    "liens_basis": "Unpaid property taxes: 2025 bill $3,946.55 (delinquent; tax certificate #1246 sold June 1, 2026) and 2026 bill $3,386.05. Counted unless Sterling confirms in writing that closing pays them (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
    "research": [
+    "FORECLOSURE: the lender (1st Financial Group of Broward) filed foreclosure case 2026CA002458; notice of lis pendens recorded October 22, 2026 (OR 5548/1131). Mortgages on record: $87,300 (April 12, 2022) and $105,000 (November 5, 2024, OR 5229/2379). Bid only if Sterling confirms in writing that closing pays the lender off and the case is dismissed. The bid does not count the mortgage (St. Lucie Clerk official records, checked December 5, 2026)",
+    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
     "TAXES: $7,332.60 unpaid. 2025 bill $3,946.55 is delinquent and tax certificate #1246 was sold on it June 1, 2026; 2026 bill $3,386.05 unpaid. 2022 and 2023 were also paid late through tax certificates. Counted in the bid as back taxes (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
     "CODE CASE CE-2026-00368 (City of Fort Pierce), opened May 28, 2026, still open: a fallen tree on the property and the neighbor's, not cleaned up. Four violations: landscape maintenance, a nuisance object, a refrigerator or icebox left outside (high priority), and protective treatment of outside surfaces (paint). Compliance was due July 20, 2026; the follow-up inspection is still listed for that date. No fees or fines are posted. Fines can be added by the Special Magistrate and recorded as a lien, so ask the city before closing",
     "In the work: the tree under Yard (the usual yard job, $3,500 hired, until you have a quote), the refrigerator under Clean-out, the paint under Outside walls",
@@ -1062,6 +1066,8 @@
    "liens": 0,
    "liens_basis": "",
    "research": [
+    "FORECLOSURE: the lender (1st Financial Group of Broward) filed foreclosure case 2026CA002459; notice of lis pendens recorded October 22, 2026 (OR 5548/1195). Mortgage on record: $225,000 (September 24, 2025, OR 5370/523). Bid only if Sterling confirms in writing that closing pays the lender off and the case is dismissed. The bid does not count the mortgage (St. Lucie Clerk official records, checked December 5, 2026)",
+    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
     "TAXES: paid in full, including the 2026 bill paid November 25, 2026 (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
     "No code cases found since June 2024",
     "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",

@@ -96,6 +96,13 @@
   .viewer img { flex:1; object-fit:contain; width:100%; min-height:0; }
   .viewer .bar { display:flex; gap:8px; padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)); }
   .viewer select { flex:1; }
+  .addr { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+  .addr b { -webkit-user-select:text; user-select:text; }
+  .top-addr { flex-wrap:wrap; margin-bottom:10px; }
+  .top-addr b { flex:1; }
+  .when { font-size:13px; font-weight:700; color:var(--brand2); margin-bottom:4px; width:100%; }
+  button.copy { flex:none; border:1px solid var(--brand); background:#fff; color:var(--brand); border-radius:8px; padding:8px 12px; font-size:14px; font-weight:600; }
+  button.copy.done { background:var(--fine-bg); border-color:var(--fine); color:var(--fine); }
 </style>
 </head>
 <body>

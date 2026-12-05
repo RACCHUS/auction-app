@@ -1,6 +1,6 @@
 {
- "version": "2026-12-05 08:46",
- "auction": "Sterling, Saturday December 5, 2026",
+ "version": "2026-12-05 09:28",
+ "auction": "Sterling auctions, in order",
  "settings": {
   "profit_pct": 15,
   "premium_pct": 10,
@@ -791,9 +791,109 @@
  },
  "properties": [
   {
+   "id": "702-n-15th-st-fort-pierce-fl",
+   "address": "702 N 15th St, Fort Pierce, FL",
+   "source": "full",
+   "when": "Today, Sat Dec 5, 10am",
+   "copy": "702 N 15th St, Fort Pierce, FL 34950",
+   "facts": {
+    "gla": 3049,
+    "beds": 4,
+    "baths": 2,
+    "units": 1,
+    "year_built": 1957,
+    "roof_year": 2025,
+    "kind": "2-4_unit",
+    "parcel": "2404-814-0015-000-3",
+    "jurisdiction": "fort-pierce"
+   },
+   "facts_source": "Treated as one 4 bed, 2 bath home, as you asked. Sterling advertises a quadplex; the county lists 2 units",
+   "value": {
+    "value": 330000,
+    "low": 300000,
+    "high": 355000,
+    "basis": "Worked out by hand on December 5 from nearby 4 bed, 2 bath sales, because too few similar multi-unit sales were found for the tool's renovated value. Change it if you see otherwise"
+   },
+   "plain": 468000,
+   "monthly": 873.31,
+   "monthly_words": "property tax $403 and insurance $470",
+   "marks": {
+    "kitchen": {
+     "state": "repair"
+    },
+    "bathrooms": {
+     "state": "repair"
+    },
+    "floors": {
+     "state": "replace"
+    },
+    "paint": {
+     "state": "replace"
+    },
+    "exterior": {
+     "state": "repair"
+    },
+    "cleanout": {
+     "state": "replace"
+    }
+   },
+   "guesses": {
+    "roof": {
+     "level": null,
+     "why": "the roof is from 2025, within the 15 years one usually lasts in Florida"
+    },
+    "ac": {
+     "level": "replace",
+     "why": "built in 1957, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
+    },
+    "water_heater": {
+     "level": "replace",
+     "why": "built in 1957, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
+    },
+    "electrical": {
+     "level": "panels",
+     "why": "your choice for this property"
+    },
+    "plumbing": {
+     "level": "repipe",
+     "why": "built in 1957, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
+    }
+   },
+   "past_winners": null,
+   "liens": 0,
+   "liens_basis": "",
+   "research": [
+    "FORECLOSURE: the lender (1st Financial Group of Broward) filed foreclosure case 2026CA002459; notice of lis pendens recorded October 22, 2026 (OR 5548/1195). Mortgage on record: $225,000 (September 24, 2025, OR 5370/523). Bid only if Sterling confirms in writing that closing pays the lender off and the case is dismissed. The bid does not count the mortgage (St. Lucie Clerk official records, checked December 5, 2026). COURT (checked December 5, 2026): case open, complaint filed October 2026, put on the expedited track October 26-27. No answer, hearing, judgment or sale date yet. Expedited means a judgment could come within months, so a clean payoff at closing still matters",
+    "OWED (the lender's claim filed in the case, October 2026): $226,167.56, being $216,808.67 principal and $9,358.89 interest. Today's payoff is higher: more interest, plus attorney fees and costs. A sale near your bid would fall over $35,000 short, so it closes clean only if the lender agrees to a short sale or the seller brings the difference",
+    "LISTING TERMS (homes.com listing by Sterling, checked December 5, 2026): \"Seller guarantees free and clear title\", 10% due at the sale, 30 days to close, $5,000 cashier's check and a blank personal check to bid. Neither the listing nor Sterling's site says the deposit comes back if the lender refuses or the title cannot be insured. Get that in the contract before bidding",
+    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
+    "TAXES: paid in full, including the 2026 bill paid November 25, 2026 (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
+    "No code cases found since June 2024",
+    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
+    "Subdivision: Lincoln Hts. (Florida tax roll 2026)",
+    "Construction: Masonry (Florida tax roll 2026)",
+    "Water: public (Florida Department of Health water and sewer inventory)",
+    "Effective year, as judged by the county: 1957 (Florida tax roll 2026)",
+    "County tax value: $199,700 (Florida tax roll 2026)",
+    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
+    "Sold 2025-11: $100 (quitclaim or minimum-tax deed) (Florida tax roll 2026)",
+    "Sold 2025-09: $230,000 (verified market sale) (Florida tax roll 2026)",
+    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
+    "Permit RBLDG-2025-00139: Reroof - Residential, complete, finished 2025-04-09",
+    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
+    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
+    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
+    "Not in the bid: Your closing costs. Enter them as a percent of the price",
+    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
+    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
+   ]
+  },
+  {
    "id": "2105-avenue-q-fort-pierce-fl",
    "address": "2105 Avenue Q, Fort Pierce, FL",
    "source": "full",
+   "when": "Today, Sat Dec 5, 11am",
+   "copy": "2105 Avenue Q, Fort Pierce, FL 34950",
    "facts": {
     "gla": 1321,
     "beds": 3,
@@ -896,6 +996,8 @@
    "id": "1305-avenue-l-fort-pierce-fl",
    "address": "1305 Avenue L, Fort Pierce, FL",
    "source": "full",
+   "when": "Today, Sat Dec 5, noon",
+   "copy": "1305 Avenue L, Fort Pierce, FL 34950",
    "facts": {
     "gla": 960,
     "beds": 3,
@@ -1000,105 +1102,11 @@
    ]
   },
   {
-   "id": "702-n-15th-st-fort-pierce-fl",
-   "address": "702 N 15th St, Fort Pierce, FL",
-   "source": "full",
-   "facts": {
-    "gla": 3049,
-    "beds": 4,
-    "baths": 2,
-    "units": 1,
-    "year_built": 1957,
-    "roof_year": 2025,
-    "kind": "2-4_unit",
-    "parcel": "2404-814-0015-000-3",
-    "jurisdiction": "fort-pierce"
-   },
-   "facts_source": "Treated as one 4 bed, 2 bath home, as you asked. Sterling advertises a quadplex; the county lists 2 units",
-   "value": {
-    "value": 330000,
-    "low": 300000,
-    "high": 355000,
-    "basis": "Worked out by hand on December 5 from nearby 4 bed, 2 bath sales, because too few similar multi-unit sales were found for the tool's renovated value. Change it if you see otherwise"
-   },
-   "plain": 468000,
-   "monthly": 873.31,
-   "monthly_words": "property tax $403 and insurance $470",
-   "marks": {
-    "kitchen": {
-     "state": "repair"
-    },
-    "bathrooms": {
-     "state": "repair"
-    },
-    "floors": {
-     "state": "replace"
-    },
-    "paint": {
-     "state": "replace"
-    },
-    "exterior": {
-     "state": "repair"
-    },
-    "cleanout": {
-     "state": "replace"
-    }
-   },
-   "guesses": {
-    "roof": {
-     "level": null,
-     "why": "the roof is from 2025, within the 15 years one usually lasts in Florida"
-    },
-    "ac": {
-     "level": "replace",
-     "why": "built in 1957, no A/C permit found, but the permit search only goes back to 2024. If it has window units, central air costs more, for the ducts"
-    },
-    "water_heater": {
-     "level": "replace",
-     "why": "built in 1957, no water heater permit found, but the permit search only goes back to 2024. If it is gas, or has no 240-volt circuit, add a circuit under Electrical"
-    },
-    "electrical": {
-     "level": "panels",
-     "why": "your choice for this property"
-    },
-    "plumbing": {
-     "level": "repipe",
-     "why": "built in 1957, when galvanized pipe and cast iron drains were common; no repipe permit found, but plumbing is often done without one, so look at the pipes"
-    }
-   },
-   "past_winners": null,
-   "liens": 0,
-   "liens_basis": "",
-   "research": [
-    "FORECLOSURE: the lender (1st Financial Group of Broward) filed foreclosure case 2026CA002459; notice of lis pendens recorded October 22, 2026 (OR 5548/1195). Mortgage on record: $225,000 (September 24, 2025, OR 5370/523). Bid only if Sterling confirms in writing that closing pays the lender off and the case is dismissed. The bid does not count the mortgage (St. Lucie Clerk official records, checked December 5, 2026). COURT (checked December 5, 2026): case open, complaint filed October 2026, put on the expedited track October 26-27. No answer, hearing, judgment or sale date yet. Expedited means a judgment could come within months, so a clean payoff at closing still matters",
-    "OWED (the lender's claim filed in the case, October 2026): $226,167.56, being $216,808.67 principal and $9,358.89 interest. Today's payoff is higher: more interest, plus attorney fees and costs. A sale near your bid would fall over $35,000 short, so it closes clean only if the lender agrees to a short sale or the seller brings the difference",
-    "LISTING TERMS (homes.com listing by Sterling, checked December 5, 2026): \"Seller guarantees free and clear title\", 10% due at the sale, 30 days to close, $5,000 cashier's check and a blank personal check to bid. Neither the listing nor Sterling's site says the deposit comes back if the lender refuses or the title cannot be insured. Get that in the contract before bidding",
-    "JUDGMENT: a final judgment against the selling company was recorded March 11, 2024 (OR 5118/423, instrument 5309859). A recorded judgment can be a lien on all of its property in the county. Have the title company confirm closing pays or releases it. Not counted in the bid",
-    "TAXES: paid in full, including the 2026 bill paid November 25, 2026 (St. Lucie Tax Collector, county-taxes.net/stlucie, checked December 5, 2026)",
-    "No code cases found since June 2024",
-    "County and city: St. Lucie County, Fort Pierce city (U.S. Census)",
-    "Subdivision: Lincoln Hts. (Florida tax roll 2026)",
-    "Construction: Masonry (Florida tax roll 2026)",
-    "Water: public (Florida Department of Health water and sewer inventory)",
-    "Effective year, as judged by the county: 1957 (Florida tax roll 2026)",
-    "County tax value: $199,700 (Florida tax roll 2026)",
-    "Flood zone detail: X: Area Of Minimal Flood Hazard (FEMA flood map)",
-    "Sold 2025-11: $100 (quitclaim or minimum-tax deed) (Florida tax roll 2026)",
-    "Sold 2025-09: $230,000 (verified market sale) (Florida tax roll 2026)",
-    "Fort Pierce Redevelopment Agency district: inside, so the FPRA exterior paint grant can apply (City of Fort Pierce GIS)",
-    "Permit RBLDG-2025-00139: Reroof - Residential, complete, finished 2025-04-09",
-    "Covers permits applied for since July 15, 2024, and code cases since June 2024. Sub-permits, such as electrical under a main permit, are not listed.",
-    "Not counted: the FPRA exterior paint grant could pay back about $950 of the outside paint ($2.50 per sq ft of gross building area, at most $6,000), adding about that much to each bid. Apply and sign the Grant Agreement before buying paint or starting. Done yourselves, it pays back materials only, with receipts. Its funds can run out",
-    "Not in the bid: Utilities, lawn care and loan interest while you hold it",
-    "Not in the bid: Your closing costs. Enter them as a percent of the price",
-    "Not in the bid: Open permits, code violations and unpaid city bills. The listings promise clear title, so ask Sterling in writing if that covers them, and search before you bid",
-    "Not in the bid: Getting anyone living there out, and damage you could not see from outside"
-   ]
-  },
-  {
    "id": "2221-n-42nd-st-fort-pierce-fl-34946",
    "address": "2221 N 42nd St, Fort Pierce, FL 34946",
    "source": "full",
+   "when": "Sat Dec 12, 10am",
+   "copy": "2221 N 42nd St, Fort Pierce, FL 34946",
    "facts": {
     "gla": 840,
     "beds": 3,
@@ -1203,6 +1211,8 @@
    "id": "513-n-43rd-st-fort-pierce-fl-34947",
    "address": "513 N 43rd St, Fort Pierce, FL 34947",
    "source": "full",
+   "when": "Sat Dec 12, 11am",
+   "copy": "513 N 43rd St, Fort Pierce, FL 34947",
    "facts": {
     "gla": 1342,
     "beds": 3,

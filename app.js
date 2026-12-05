@@ -109,12 +109,24 @@
     renderHome();
   }
 
+  // Copy an address to paste into maps, the county sites or a message. Falls back to a hidden text box where the clipboard API is missing.
+  async function copyText(btn) {
+    const text = btn.dataset.text;
+    try { await navigator.clipboard.writeText(text); }
+    catch (err) {
+      const box = document.createElement("textarea"); box.value = text; box.setAttribute("readonly", ""); box.style.position = "fixed"; box.style.opacity = "0";
+      document.body.appendChild(box); box.select(); box.setSelectionRange(0, text.length); document.execCommand("copy"); box.remove();
+    }
+    const was = btn.textContent; btn.textContent = "Copied"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = was; btn.classList.remove("done"); }, 1500);
+  }
+
   function renderHome() {
     const st = settings();
     const cards = all().map(p => {
       const g = figures(p), checked = Object.keys(marks(p)).filter(k => BIG.includes(k) || k in QUICK).length;
-      return `<div class="card list"><a href="#" data-act="open" data-id="${esc(p.id)}">
-        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(p.address)}</b><span class="chip ${p.source === "full" ? "t-brand" : "t-unset"}">${p.source === "full" ? "Full analysis" : "Quick estimate"}</span></div>
+      return `<div class="card list">${p.when ? `<div class="when">${esc(p.when)}</div>` : ""}<div class="addr"><b>${esc(p.address)}</b>${`<button class="copy" data-act="copy" data-text="${esc(p.copy || p.address)}">Copy address</button>`}</div><a href="#" data-act="open" data-id="${esc(p.id)}">
+        <div style="display:flex;justify-content:flex-end;gap:8px"><span class="chip ${p.source === "full" ? "t-brand" : "t-unset"}">${p.source === "full" ? "Full analysis" : "Quick estimate"}</span></div>
         <div class="three" style="margin-top:8px"><div><small class="muted">Bid at ${st.profit_pct}%</small><br><b>${money(g.bid)}</b></div>
         <div><small class="muted">Repairs</small><br><b>${money(g.work.typical)}</b></div><div><small class="muted">Fixed up</small><br><b>${money(g.w)}</b></div></div>
         <div class="muted" style="margin-top:6px">${checked} of ${BIG.length + Object.keys(QUICK).length} checked${ps(p.id).result.outcome ? " · result recorded" : ""}</div></a></div>`;
@@ -140,7 +152,7 @@
     if (!photoCache[p.id]) { photoCache[p.id] = []; refreshPhotos(p.id); }
     const body = { check: tabCheck, numbers: tabNumbers, before: tabBefore, after: tabAfter, photos: tabPhotos, share: tabShare }[view.tab](p, g);
     $app.innerHTML = `<header><div class="row"><button data-act="home">‹ Back</button><h1>${esc(p.address.split(",")[0])}</h1></div>${bidbar(p, g)}</header>
-      <main><div class="tabs">${tabs.map(([k, n]) => `<button class="${view.tab === k ? "on" : ""}" data-act="tab" data-tab="${k}">${n}</button>`).join("")}</div>${body}</main>`;
+      <main><div class="addr top-addr">${p.when ? `<span class="when">${esc(p.when)}</span>` : ""}<b>${esc(p.address)}</b>${`<button class="copy" data-act="copy" data-text="${esc(p.copy || p.address)}">Copy address</button>`}</div><div class="tabs">${tabs.map(([k, n]) => `<button class="${view.tab === k ? "on" : ""}" data-act="tab" data-tab="${k}">${n}</button>`).join("")}</div>${body}</main>`;
   }
 
   /* One color for each status, used everywhere: gray not checked, green fine, amber a repair, red a major job,
@@ -399,6 +411,7 @@
     if (!t) return;
     const act = t.dataset.act, p = view.id && find(view.id), key = t.dataset.key;
     if (t.tagName === "A") e.preventDefault();
+    if (act === "copy") return copyText(t);
     if (act === "open") { view = { screen: "prop", id: t.dataset.id, tab: "check", open: {} }; window.scrollTo(0, 0); }
     else if (act === "home") { view = { screen: "home" }; note = ""; }
     else if (act === "add") view = { screen: "add" };
